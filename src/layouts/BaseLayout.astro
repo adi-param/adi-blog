@@ -23,6 +23,13 @@ const base = import.meta.env.BASE_URL.endsWith("/")
   : `${import.meta.env.BASE_URL}/`;
 const site = Astro.site ?? new URL("https://adi-param.github.io");
 const canonicalUrl = new URL(Astro.url.pathname, site).toString();
+const year = new Date().getFullYear();
+const pathname = Astro.url.pathname;
+// Posts owns /posts and the tag pages; both are "browse the writing" contexts.
+const postsActive =
+  pathname.startsWith(`${base}posts`) || pathname.startsWith(`${base}tags`);
+const foundationsActive = pathname.startsWith(`${base}foundations`);
+const aboutActive = pathname.startsWith(`${base}about`);
 const imageUrl = new URL(image ?? `${base}site-preview.svg`, site).toString();
 // Emitted only for production builds; the dev server injects its own HMR
 // scripts that a strict policy would block. The theme toggle uses small inline
@@ -109,10 +116,10 @@ const csp = [
         </a>
         <div class="site-nav-actions">
           <div class="nav-links">
-            <a href={`${base}posts/`}>Posts</a>
-            <a href={`${base}foundations/`}>Foundations</a>
-            <a href={`${base}about/`}>About</a>
-            <a href="https://github.com/adi-param">GitHub</a>
+            <a href={`${base}posts/`} aria-current={postsActive ? "page" : undefined}>Posts</a>
+            <a href={`${base}foundations/`} aria-current={foundationsActive ? "page" : undefined}>Foundations</a>
+            <a href={`${base}about/`} aria-current={aboutActive ? "page" : undefined}>About</a>
+            <a href="https://github.com/adi-param" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
           <button
             class="theme-toggle"
@@ -139,12 +146,18 @@ const csp = [
       <slot />
     </main>
     <footer class="site-footer">
-      <p>Copyright Adi</p>
+      <div class="site-footer-brand">
+        <p class="site-footer-title">Adi Paramkusam</p>
+        <p>© {year} · Cybersecurity &amp; DevOps</p>
+      </div>
       <nav aria-label="Footer navigation">
-        <a href="https://github.com/adi-param">GitHub</a>
-        <a href="https://www.linkedin.com/in/adiparamkusam/">LinkedIn</a>
+        <a href="https://github.com/adi-param" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/adiparamkusam/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href={`${base}rss.xml`}>RSS</a>
       </nav>
+      <p class="site-footer-built">
+        Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>
+      </p>
     </footer>
     <script is:inline>
       (() => {

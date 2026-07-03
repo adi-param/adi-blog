@@ -21,7 +21,7 @@ The OSI model is a way to organize all of those jobs into seven layers. Each lay
 
 The letters OSI stand for Open Systems Interconnection. You do not need to memorize the name. What matters is the idea: networking is a stack of layers, and knowing which layer does what makes everything else easier to understand and to fix.
 
-![The OSI model, a seven layer framework for network communication from the application down to the physical medium, where data is wrapped up as it moves down the stack and unwrapped as it moves back up](https://raw.githubusercontent.com/adi-param/networking-wiki/main/docs/concepts/assets/osi-model-hero.png)
+![The OSI model, a seven layer framework for network communication from the application down to the physical medium, where data is wrapped up as it moves down the stack and unwrapped as it moves back up](/post-images/networking-osi-model-body-0.png)
 
 ## The seven layers
 

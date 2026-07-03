@@ -19,7 +19,7 @@ The lower four layers exist to get your data reliably from one program to anothe
 
 In real systems these three layers blend together, and the everyday internet model (called TCP/IP) actually treats them as one big "Application" layer. We group them in a single post here for the same reason. All three work with plain **data**, without the special packaging names used lower down.
 
-![Session, Presentation, and Application layers showing DNS, TLS, HTTP, APIs, certificates, and sessions at the top of the OSI model](https://raw.githubusercontent.com/adi-param/networking-wiki/main/docs/concepts/assets/application-layer-hero.png)
+![Session, Presentation, and Application layers showing DNS, TLS, HTTP, APIs, certificates, and sessions at the top of the OSI model](/post-images/networking-application-layer-body-0.png)
 
 ## What these three layers do
 

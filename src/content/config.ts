@@ -5,7 +5,9 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    image: z.string().url().optional(),
+    // Local, site-absolute path (e.g. /post-images/slug.png) after sync
+    // downloads the hero from the source repo.
+    image: z.string().optional(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),

@@ -13,8 +13,17 @@ const foundationOutputDir = path.resolve(
   root,
   process.env.FOUNDATION_OUTPUT_DIR ?? "src/generated/foundations"
 );
+const imagesOutputDir = path.resolve(
+  root,
+  process.env.POST_IMAGES_OUTPUT_DIR ?? "public/post-images"
+);
 const astroDataStorePath = path.join(root, ".astro", "data-store.json");
 const execFileAsync = promisify(execFile);
+
+// Downloaded post images live under public/ so the site serves them locally
+// instead of hot-linking raw.githubusercontent.com. Keyed by remote URL so the
+// same image is only fetched once per build.
+const localizedImages = new Map();
 
 // gray-matter ships a JavaScript frontmatter engine that calls eval(). Because
 // posts are parsed from remote source repos, disable it so only YAML is parsed.
@@ -195,6 +204,13 @@ function stripLeadingH1(markdown) {
   return markdown.replace(/^# .+\n+/, "");
 }
 
+// Posts render their hero from front matter (blog.image), so drop a leading
+// image in the body to avoid showing it twice. Only strips when the body opens
+// with an image; posts that don't start with one are left untouched.
+function stripLeadingImage(markdown) {
+  return markdown.replace(/^!\[[^\]]*\]\([^)]*\)[^\n]*\n+/, "");
+}
+
 // Maps each source file to the route it publishes at, so cross references
 // between source files can be turned into working site links.
 function buildUrlMap(posts, foundationEntries) {
@@ -334,6 +350,98 @@ async function fetchMarkdown(url) {
   return response.text();
 }
 
+async function clearDir(dir) {
+  await fs.mkdir(dir, { recursive: true });
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  await Promise.all(
+    entries
+      .filter((entry) => entry.isFile())
+      .map((entry) => fs.unlink(path.join(dir, entry.name)))
+  );
+}
+
+function imageExtension(ref) {
+  const clean = ref.split(/[?#]/)[0];
+  const ext = path.extname(clean).toLowerCase();
+  return /^\.(png|jpe?g|webp|gif|svg|avif)$/.test(ext) ? ext : ".png";
+}
+
+// Resolves an image reference from a post to a concrete source. Absolute http
+// URLs are used as-is; relative paths (e.g. assets/hero.png, the portable form
+// that also renders on GitHub) resolve against the post's directory in the
+// source repo, preferring the local checkout and falling back to the raw URL.
+function resolveImageRef(ref, ctx) {
+  if (/^https?:/i.test(ref)) {
+    return { key: ref, kind: "url", value: ref };
+  }
+
+  const dir = path.posix.dirname(ctx.filePath);
+  const repoPath = path.posix.normalize(path.posix.join(dir, ref));
+
+  if (ctx.hasLocalRoot && ctx.localRoot) {
+    const filePath = path.join(ctx.localRoot, repoPath);
+    return { key: `file:${filePath}`, kind: "file", value: filePath };
+  }
+
+  const url = `https://raw.githubusercontent.com/${ctx.repo}/${ctx.branch}/${repoPath}`;
+  return { key: url, kind: "url", value: url };
+}
+
+// Copies/downloads an image into public/post-images and returns its local,
+// site-absolute path. Already-local paths (leading "/") are returned untouched.
+async function localizeImage(ref, baseName, ctx) {
+  if (typeof ref !== "string" || !ref || ref.startsWith("/")) {
+    return ref;
+  }
+
+  const resolved = resolveImageRef(ref, ctx);
+  if (localizedImages.has(resolved.key)) {
+    return localizedImages.get(resolved.key);
+  }
+
+  const fileName = `${baseName}${imageExtension(ref)}`;
+  let buffer;
+
+  if (resolved.kind === "file") {
+    buffer = await fs.readFile(resolved.value);
+  } else {
+    const response = await fetch(resolved.value);
+    if (!response.ok) {
+      throw new Error(
+        `Failed to fetch image ${resolved.value}: ${response.status} ${response.statusText}`
+      );
+    }
+    buffer = Buffer.from(await response.arrayBuffer());
+  }
+
+  await fs.writeFile(path.join(imagesOutputDir, fileName), buffer);
+
+  const localPath = `/post-images/${fileName}`;
+  localizedImages.set(resolved.key, localPath);
+  return localPath;
+}
+
+// Rewrites image references in a Markdown body to their localized paths.
+async function localizeBodyImages(markdown, slug, ctx) {
+  const imageRe = /!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+  const refs = new Set();
+
+  for (const match of markdown.matchAll(imageRe)) {
+    if (!match[1].startsWith("/")) {
+      refs.add(match[1]);
+    }
+  }
+
+  let index = 0;
+  let result = markdown;
+  for (const ref of refs) {
+    const localPath = await localizeImage(ref, `${slug}-body-${index++}`, ctx);
+    result = result.split(ref).join(localPath);
+  }
+
+  return result;
+}
+
 async function listMarkdownFiles(source) {
   if (source.localPath) {
     const localRoot = path.resolve(root, source.localPath);
@@ -401,6 +509,11 @@ async function discoverPosts(source) {
       sourceUrl: sourceUrl(source, filePath),
       filePath,
       sourceName: source.name,
+      // Context for resolving relative image paths during localization.
+      sourceRepo: source.repo,
+      sourceBranch: source.branch,
+      localRoot,
+      hasLocalRoot,
       content: parsed.content,
     });
   }
@@ -470,6 +583,11 @@ async function discoverFoundationEntries(source) {
       sourceUrl: sourceUrl(source, filePath),
       filePath,
       sourceName: source.name,
+      // Context for resolving relative image paths during localization.
+      sourceRepo: source.repo,
+      sourceBranch: source.branch,
+      localRoot,
+      hasLocalRoot,
       content: parsed.content,
     });
   }
@@ -499,15 +617,29 @@ async function main() {
 
   await clearMarkdownFiles(postsOutputDir);
   await clearMarkdownFiles(foundationOutputDir);
+  await clearDir(imagesOutputDir);
 
   const urlMap = buildUrlMap(posts, foundationEntries);
 
   for (const post of posts) {
     required(post.slug, "slug");
 
-    const frontmatter = serializeFrontmatter(post);
+    const imageCtx = {
+      repo: post.sourceRepo,
+      branch: post.sourceBranch,
+      filePath: post.filePath,
+      localRoot: post.localRoot,
+      hasLocalRoot: post.hasLocalRoot,
+    };
+    const localImage = await localizeImage(post.image, post.slug, imageCtx);
+    const frontmatter = serializeFrontmatter({ ...post, image: localImage });
+    const body = await localizeBodyImages(
+      stripLeadingImage(stripLeadingH1(post.content.trim())),
+      post.slug,
+      imageCtx
+    );
     const content = rewriteMarkdownLinks(
-      stripLeadingH1(post.content.trim()),
+      body,
       post.filePath,
       post.sourceName,
       urlMap
@@ -522,8 +654,20 @@ async function main() {
     required(entry.slug, "slug");
 
     const frontmatter = serializeFoundationFrontmatter(entry);
-    const content = rewriteMarkdownLinks(
+    const imageCtx = {
+      repo: entry.sourceRepo,
+      branch: entry.sourceBranch,
+      filePath: entry.filePath,
+      localRoot: entry.localRoot,
+      hasLocalRoot: entry.hasLocalRoot,
+    };
+    const body = await localizeBodyImages(
       stripLeadingH1(entry.content.trim()),
+      `${entry.topicSlug}-${entry.slug}`,
+      imageCtx
+    );
+    const content = rewriteMarkdownLinks(
+      body,
       entry.filePath,
       entry.sourceName,
       urlMap

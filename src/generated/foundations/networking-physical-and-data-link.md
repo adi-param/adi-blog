@@ -21,7 +21,7 @@ Those are the jobs of the bottom two layers of the [OSI model](/foundations/netw
 
 Before we start, one word you will see often. A **protocol** is just an agreed set of rules that two devices both follow so they can understand each other, the same way two people need a shared language to talk.
 
-![Physical and Data Link layers showing bits becoming signals, frames carrying MAC addresses, and a switch delivering data on a local network](https://raw.githubusercontent.com/adi-param/networking-wiki/main/docs/concepts/assets/physical-and-data-link-hero.png)
+![Physical and Data Link layers showing bits becoming signals, frames carrying MAC addresses, and a switch delivering data on a local network](/post-images/networking-physical-and-data-link-body-0.png)
 
 ## What these two layers do
 

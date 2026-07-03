@@ -33,7 +33,7 @@ const { tag, posts } = Astro.props;
       <p>{posts.length} post{posts.length === 1 ? "" : "s"}</p>
     </div>
     <div class="post-list">
-      <PostList posts={posts} emptyMessage={`No posts tagged ${tag}.`} />
+      <PostList posts={posts} showTags emptyMessage={`No posts tagged ${tag}.`} />
     </div>
   </section>
 </BaseLayout>

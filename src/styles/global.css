@@ -125,6 +125,19 @@ main {
   text-decoration: none;
 }
 
+.nav-links a:hover {
+  color: var(--text);
+}
+
+.nav-links a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
 .theme-toggle {
   display: inline-flex;
   flex: 0 0 auto;
@@ -440,7 +453,18 @@ html[data-theme="dark"] .theme-icon-moon {
   margin: 0 0 14px;
   padding: 24px;
   background: var(--surface);
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.post-card:hover {
+  border-color: color-mix(in srgb, var(--accent), transparent 35%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px -16px color-mix(in srgb, var(--accent), transparent 30%);
 }
 
 .post-card h3 {
@@ -470,7 +494,8 @@ html[data-theme="dark"] .theme-icon-moon {
 
 .post-card-image {
   display: block;
-  width: min(100%, 520px);
+  width: 100%;
+  aspect-ratio: 1200 / 630;
   margin-bottom: 10px;
   overflow: hidden;
   background: var(--surface-tint);
@@ -480,7 +505,8 @@ html[data-theme="dark"] .theme-icon-moon {
 .post-card-image img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
 .post-date {
@@ -1090,8 +1116,8 @@ html[data-theme="dark"] .theme-icon-moon {
 .post-header h1 {
   max-width: 760px;
   margin: 8px 0 14px;
-  font-size: clamp(1.5rem, 3.2vw, 1.8rem);
-  line-height: 1.18;
+  font-size: clamp(1.85rem, 3.6vw, 2.4rem);
+  line-height: 1.15;
 }
 
 .post-header > p:not(.post-date) {
@@ -1215,6 +1241,15 @@ html[data-theme="dark"] .theme-icon-moon {
   }
 }
 
+.post-hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 14px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
 .content {
   padding-top: 28px;
 }
@@ -1255,9 +1290,11 @@ html[data-theme="dark"] .theme-icon-moon {
 
 .content table {
   display: block;
-  width: 100%;
+  width: max-content;
+  max-width: 100%;
   overflow-x: auto;
   border-collapse: collapse;
+  -webkit-overflow-scrolling: touch;
 }
 
 .content p:has(> img:only-child) {
@@ -1301,16 +1338,31 @@ html[data-theme="dark"] .theme-icon-moon {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 18px 32px;
   width: min(100% - 40px, 1040px);
-  margin: 0 auto;
-  padding: 26px 0 34px;
+  margin: 56px auto 0;
+  padding: 22px 0 40px;
+  border-top: 1px solid var(--border);
   color: var(--subtle);
   font-size: 0.92rem;
 }
 
 .site-footer p {
   margin: 0;
+}
+
+.site-footer-brand {
+  display: grid;
+  gap: 2px;
+}
+
+.site-footer-title {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.site-footer-built {
+  color: var(--subtle);
 }
 
 .site-footer nav {

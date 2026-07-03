@@ -48,7 +48,7 @@ const base = import.meta.env.BASE_URL.endsWith("/")
       <p>{posts.length} post{posts.length === 1 ? "" : "s"}</p>
     </div>
     <div class="post-list">
-      <PostList posts={posts} emptyMessage="Posts will appear here as they are published." />
+      <PostList posts={posts} showTags emptyMessage="Posts will appear here as they are published." />
     </div>
   </section>
 </BaseLayout>

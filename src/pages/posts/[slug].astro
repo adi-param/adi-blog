@@ -72,7 +72,7 @@ const shareLinks = [
     <div class="post-main">
     <header class="post-header">
       <div class="post-header-top">
-        <a class="back-link" href={base}>Back to posts</a>
+        <a class="back-link" href={`${base}posts/`}>Back to posts</a>
         <nav class="share-links" aria-label="Share this post">
           <span>Share</span>
           {
@@ -139,6 +139,9 @@ const shareLinks = [
       </ul>
     </header>
 
+    {post.data.image && (
+      <img class="post-hero" src={post.data.image} alt="" loading="eager" />
+    )}
     <div class="content">
       <Content />
     </div>

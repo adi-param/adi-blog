@@ -19,7 +19,7 @@ The layers below this one can only deliver data to a device on the same local ne
 
 Layer 3 answers one question: can this data reach the correct network, wherever it is in the world? This is where a lot of the ideas people think of as "how the internet works" actually live, so we will take it slowly.
 
-![Network layer showing packets moving from a local network through a default gateway and routers to a remote network](https://raw.githubusercontent.com/adi-param/networking-wiki/main/docs/concepts/assets/network-layer-hero.png)
+![Network layer showing packets moving from a local network through a default gateway and routers to a remote network](/post-images/networking-network-layer-body-0.png)
 
 ## What this layer does
 

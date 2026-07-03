@@ -43,7 +43,7 @@ The two most common patterns are:
 
 The confusing part is that both are "just proxies." The difference is which side they are helping.
 
-![Forward and reverse proxies shown as middle systems, where a forward proxy represents clients and a reverse proxy represents servers](https://raw.githubusercontent.com/adi-param/networking-wiki/main/docs/concepts/assets/proxies-hero.png)
+![Forward and reverse proxies shown as middle systems, where a forward proxy represents clients and a reverse proxy represents servers](/post-images/networking-proxies-body-0.png)
 
 ## Forward Proxy
 
@@ -55,7 +55,7 @@ Your laptop does not go directly to the website. Instead, it sends the request t
 Laptop -> Forward Proxy -> Website
 ```
 
-![Forward proxy traffic flow](https://raw.githubusercontent.com/adi-param/networking-wiki/main/docs/concepts/assets/forward-proxy.svg)
+![Forward proxy traffic flow](/post-images/networking-proxies-body-1.svg)
 
 The website sees the proxy making the request. The proxy knows the original laptop, applies company policy, and then decides whether to allow the traffic.
 
@@ -111,7 +111,7 @@ You open a website in your browser. You think you are talking to the application
 Browser -> Reverse Proxy -> Application Server
 ```
 
-![Reverse proxy traffic flow](https://raw.githubusercontent.com/adi-param/networking-wiki/main/docs/concepts/assets/reverse-proxy.svg)
+![Reverse proxy traffic flow](/post-images/networking-proxies-body-2.svg)
 
 The reverse proxy is standing in front of the servers.
 

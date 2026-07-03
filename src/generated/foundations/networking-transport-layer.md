@@ -19,7 +19,7 @@ Layer 3 gets your data to the correct machine. But a single machine runs many pr
 
 Layer 4 answers: can the data reach the correct program on the other machine, and how reliable does that delivery need to be?
 
-![Transport layer showing ports delivering data to the correct program, with TCP reliability and UDP fast delivery](https://raw.githubusercontent.com/adi-param/networking-wiki/main/docs/concepts/assets/transport-layer-hero.png)
+![Transport layer showing ports delivering data to the correct program, with TCP reliability and UDP fast delivery](/post-images/networking-transport-layer-body-0.png)
 
 ## What this layer does
 
