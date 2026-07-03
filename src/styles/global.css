@@ -138,6 +138,15 @@ main {
   text-underline-offset: 6px;
 }
 
+/* Mark external nav links (e.g. GitHub) so they don't read as internal pages */
+.nav-links a[target="_blank"]::after {
+  content: "↗";
+  margin-left: 3px;
+  font-size: 0.78em;
+  color: var(--subtle);
+  vertical-align: 1px;
+}
+
 .theme-toggle {
   display: inline-flex;
   flex: 0 0 auto;
@@ -455,16 +464,16 @@ html[data-theme="dark"] .theme-icon-moon {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
-  transition:
-    border-color 0.15s ease,
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
+/* Quiet hover for a reading-focused site: border + title colour only */
 .post-card:hover {
-  border-color: color-mix(in srgb, var(--accent), transparent 35%);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 26px -16px color-mix(in srgb, var(--accent), transparent 30%);
+  border-color: color-mix(in srgb, var(--accent), transparent 45%);
+}
+
+.post-card:hover h3 a {
+  color: var(--link);
 }
 
 .post-card h3 {

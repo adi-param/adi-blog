@@ -54,6 +54,7 @@ function serializeFrontmatter(post) {
     title: required(post.title, "title", post.slug),
     description: required(post.description, "description", post.slug),
     ...(post.image ? { image: post.image } : {}),
+    ...(post.imageAlt ? { imageAlt: post.imageAlt } : {}),
     date: required(post.date, "date", post.slug),
     tags: post.tags ?? [],
     source: required(post.source, "source", post.slug),
@@ -501,6 +502,7 @@ async function discoverPosts(source) {
       title: required(blog.title, "blog.title", filePath),
       description: required(blog.description, "blog.description", filePath),
       image: blog.image,
+      imageAlt: blog.imageAlt,
       date:
         (await firstCommitDate(source, filePath, localRoot, hasLocalRoot)) ??
         required(blog.date, "blog.date", filePath),
@@ -632,9 +634,18 @@ async function main() {
       hasLocalRoot: post.hasLocalRoot,
     };
     const localImage = await localizeImage(post.image, post.slug, imageCtx);
-    const frontmatter = serializeFrontmatter({ ...post, image: localImage });
+    // Preserve the (usually descriptive) alt text of the leading body image,
+    // which becomes the hero; explicit front-matter imageAlt wins if present.
+    const withoutH1 = stripLeadingH1(post.content.trim());
+    const leadingAlt = withoutH1.match(/^!\[([^\]]*)\]\(/)?.[1]?.trim();
+    const imageAlt = post.imageAlt || leadingAlt || undefined;
+    const frontmatter = serializeFrontmatter({
+      ...post,
+      image: localImage,
+      imageAlt,
+    });
     const body = await localizeBodyImages(
-      stripLeadingImage(stripLeadingH1(post.content.trim())),
+      stripLeadingImage(withoutH1),
       post.slug,
       imageCtx
     );

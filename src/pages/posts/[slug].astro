@@ -140,7 +140,14 @@ const shareLinks = [
     </header>
 
     {post.data.image && (
-      <img class="post-hero" src={post.data.image} alt="" loading="eager" />
+      <img
+        class="post-hero"
+        src={post.data.image}
+        alt={post.data.imageAlt || post.data.title}
+        width="1200"
+        height="630"
+        loading="eager"
+      />
     )}
     <div class="content">
       <Content />
