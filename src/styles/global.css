@@ -6,7 +6,7 @@
   --muted: #4b5870;
   --subtle: #718096;
   --border: #cfe3dc;
-  --link: #2563eb;
+  --link: #0b7a5b;
   --accent: #12a87d;
   --accent-warm: #f97316;
   --accent-violet: #7c3aed;
@@ -43,7 +43,7 @@ html[data-theme="dark"] {
   --muted: #b3c0d3;
   --subtle: #8290a6;
   --border: #27364d;
-  --link: #8fc7ff;
+  --link: #5ee0b8;
   --accent: #5ee0b8;
   --accent-warm: #f7a05b;
   --accent-violet: #b59cff;
@@ -275,7 +275,7 @@ html[data-theme="dark"] .theme-icon-moon {
 
 .eyebrow {
   margin: 0 0 14px;
-  color: var(--accent-warm);
+  color: var(--accent);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0;
@@ -395,13 +395,13 @@ html[data-theme="dark"] .theme-icon-moon {
 
 .home-post-grid .post-card:hover,
 .home-side .foundation-card:hover {
-  border-color: color-mix(in srgb, var(--accent-warm), transparent 35%);
+  border-color: color-mix(in srgb, var(--accent), transparent 45%);
 }
 
 .home-post-grid .post-card:hover h3 a,
 .home-side .foundation-card:hover h2 a,
 .home-side-link:hover {
-  color: var(--accent-warm);
+  color: var(--link);
 }
 
 @media (max-width: 900px) {
@@ -771,6 +771,7 @@ html[data-theme="dark"] .theme-icon-moon {
 
 .foundation-header,
 .series-group,
+.foundation-theme,
 .foundation-page {
   --accent: var(--foundation-accent);
   --link: var(--foundation-link);
