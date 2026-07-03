@@ -5,6 +5,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # Posts live in other repos and are synced at build time. With no secrets/PATs
+  # in this org, those repos can't trigger a cross-repo build, so rebuild on a
+  # schedule to pick up new/updated posts. Use "Run workflow" for an instant one.
+  schedule:
+    - cron: "0 * * * *"
 
 permissions:
   contents: read
@@ -38,6 +43,14 @@ jobs:
         run: npm run build
         env:
           GITHUB_TOKEN: ${{ github.token }}
+
+      # Stamp the built site (not git) with what produced it, so the live build
+      # is identifiable: curl https://adiparamkusam.com/build-info.json
+      - name: Write build info
+        run: |
+          cat > dist/build-info.json <<EOF
+          {"commit":"${{ github.sha }}","ref":"${{ github.ref_name }}","event":"${{ github.event_name }}","run_id":"${{ github.run_id }}","built_at":"$(date -u +%Y-%m-%dT%H:%M:%SZ)"}
+          EOF
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

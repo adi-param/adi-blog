@@ -369,10 +369,18 @@ html[data-theme="dark"] .theme-icon-moon {
   .home-side {
     position: static;
   }
+  .post-list,
+  .foundation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
   .home-post-grid {
+    grid-template-columns: 1fr;
+  }
+  .post-list,
+  .foundation-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -414,7 +422,18 @@ html[data-theme="dark"] .theme-icon-moon {
 
 .post-list {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
   padding-bottom: 72px;
+}
+
+.post-list .post-card {
+  margin: 0;
+}
+
+/* Titles are smaller in the 3-up grid than in a full-width list */
+.post-list .post-card h3 {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
 }
 
 .post-card {
@@ -513,7 +532,12 @@ html[data-theme="dark"] .theme-icon-moon {
 }
 
 .tag-browser {
-  padding-bottom: 34px;
+  padding: 28px 0 18px;
+}
+
+/* Tighten the "All posts" heading so the first row of cards sits higher */
+.post-list-section .section-heading {
+  padding: 8px 0;
 }
 
 .tag-browser ul,
@@ -526,10 +550,12 @@ html[data-theme="dark"] .theme-icon-moon {
   list-style: none;
 }
 
+/* Fill exactly one row with complete chips; chips that would wrap to a second
+   row are clipped (view the rest via the "All tags" link). */
 .tag-browser ul {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  padding-bottom: 4px;
+  flex-wrap: wrap;
+  max-height: 38px;
+  overflow: hidden;
 }
 
 .tag-browser a,
@@ -625,6 +651,26 @@ html[data-theme="dark"] .theme-icon-moon {
   padding: 44px 0 84px;
 }
 
+/* Two-column reading layout: sticky index on the left, article on the right */
+.post.has-toc {
+  max-width: 1060px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.post.has-toc .post-main {
+  min-width: 0;
+  max-width: 760px;
+}
+
+.post-toc-rail {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+}
+
 .empty-state {
   margin: 28px 0 0;
   color: var(--muted);
@@ -641,13 +687,27 @@ html[data-theme="dark"] .theme-icon-moon {
   font-size: 1.08rem;
 }
 
+/* Compact header for list pages (e.g. Posts) so tags/posts sit higher up */
+.page-header-tight {
+  padding: 24px 0 16px;
+}
+
+.page-header-tight h1 {
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+}
+
+.page-header-tight p {
+  margin-top: 6px;
+  font-size: 1rem;
+}
+
 .foundation-header {
   max-width: 820px;
 }
 
 .foundation-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   padding: 0 0 84px;
 }
@@ -1030,8 +1090,8 @@ html[data-theme="dark"] .theme-icon-moon {
 .post-header h1 {
   max-width: 760px;
   margin: 8px 0 14px;
-  font-size: clamp(2rem, 5vw, 3.55rem);
-  line-height: 1.08;
+  font-size: clamp(1.5rem, 3.2vw, 1.8rem);
+  line-height: 1.18;
 }
 
 .post-header > p:not(.post-date) {
@@ -1066,6 +1126,93 @@ html[data-theme="dark"] .theme-icon-moon {
 
 .post-toc a:hover {
   color: var(--link);
+}
+
+/* Sidebar variant of the index (when shown as a left rail) */
+.post.has-toc .post-toc {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+
+.post.has-toc .post-toc h2 {
+  margin: 0 0 12px;
+  padding-left: 14px;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  color: var(--subtle);
+}
+
+.post.has-toc .post-toc ol {
+  gap: 2px;
+  padding-left: 0;
+  list-style: none;
+  border-left: 2px solid var(--border);
+}
+
+.post.has-toc .post-toc a {
+  display: block;
+  margin-left: -2px;
+  padding: 5px 10px 5px 14px;
+  border-left: 2px solid transparent;
+  border-radius: 0 7px 7px 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease,
+    padding-left 0.15s ease;
+}
+
+.post.has-toc .post-toc a:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent), transparent 90%);
+}
+
+.post-toc a.is-active {
+  color: var(--accent);
+  font-weight: 650;
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent), transparent 84%);
+}
+
+/* Nudge the active item in and give the bar a soft glow to draw the eye */
+.post.has-toc .post-toc a.is-active {
+  padding-left: 18px;
+  border-left-width: 3px;
+  box-shadow: -1px 0 10px -2px color-mix(in srgb, var(--accent), transparent 50%);
+}
+
+/* Below the two-column breakpoint, fall back to the boxed index on top */
+@media (max-width: 1024px) {
+  .post.has-toc {
+    display: block;
+    max-width: 760px;
+  }
+  .post-toc-rail {
+    position: static;
+  }
+  .post.has-toc .post-toc {
+    margin: 24px 0 8px;
+    padding: 18px;
+    background: var(--surface-tint);
+    border-radius: 8px;
+  }
+  .post.has-toc .post-toc h2 {
+    padding-left: 0;
+  }
+  .post.has-toc .post-toc ol {
+    padding-left: 20px;
+    list-style: decimal;
+    border-left: 0;
+  }
+  .post.has-toc .post-toc a {
+    margin-left: 0;
+    padding: 0;
+    border-left: 0;
+  }
 }
 
 .content {

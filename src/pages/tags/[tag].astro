@@ -22,17 +22,18 @@ const { tag, posts } = Astro.props;
 ---
 
 <BaseLayout title={`${tag} | Adi`} description={`Posts tagged ${tag}.`}>
-  <section class="page-header">
+  <section class="page-header page-header-tight">
     <p class="eyebrow">Tag</p>
     <h1>{tag}</h1>
-    <p>Posts filed under {tag}.</p>
   </section>
 
-  <section class="post-list" aria-label={`${tag} posts`}>
+  <section class="post-list-section" aria-label={`${tag} posts`}>
     <div class="section-heading">
       <h2>{tag} posts</h2>
       <p>{posts.length} post{posts.length === 1 ? "" : "s"}</p>
     </div>
-    <PostList posts={posts} emptyMessage={`No posts tagged ${tag}.`} />
+    <div class="post-list">
+      <PostList posts={posts} emptyMessage={`No posts tagged ${tag}.`} />
+    </div>
   </section>
 </BaseLayout>
