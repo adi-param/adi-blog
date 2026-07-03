@@ -1020,7 +1020,12 @@ html[data-theme="dark"] .theme-icon-moon {
 }
 
 .series-group .path-node {
-  background: color-mix(in srgb, var(--foundation-accent), transparent 88%);
+  /* Opaque fill (tint over page bg) so the spine can't show through the node */
+  background-color: var(--bg);
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--foundation-accent), transparent 88%),
+    color-mix(in srgb, var(--foundation-accent), transparent 88%)
+  );
   color: var(--foundation-accent);
 }
 
