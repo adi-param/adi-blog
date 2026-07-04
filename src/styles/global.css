@@ -243,6 +243,7 @@ html[data-theme="dark"] .theme-icon-moon {
   color: var(--text);
   font-size: 1.35rem;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .site-title span::after {
@@ -412,18 +413,10 @@ html[data-theme="dark"] .theme-icon-moon {
   .home-side {
     position: static;
   }
-  .post-list,
-  .foundation-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 640px) {
   .home-post-grid {
-    grid-template-columns: 1fr;
-  }
-  .post-list,
-  .foundation-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -787,6 +780,21 @@ html[data-theme="dark"] .theme-icon-moon {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   padding: 0 0 84px;
+}
+
+/* Placed after the 3-column base rules so these overrides win on small screens */
+@media (max-width: 900px) {
+  .post-list,
+  .foundation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .post-list,
+  .foundation-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .foundation-card {
