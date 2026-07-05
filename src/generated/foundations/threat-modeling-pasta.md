@@ -3,6 +3,7 @@ title: PASTA Threat Modeling
 description: >-
   A structured reference for the Process for Attack Simulation and Threat
   Analysis methodology.
+image: /post-images/threat-modeling-pasta.svg
 date: '2026-07-02T12:54:03+08:00'
 topic: Threat Modeling
 topicSlug: threat-modeling

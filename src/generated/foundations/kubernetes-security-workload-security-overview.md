@@ -1,0 +1,23 @@
+---
+title: Overview
+description: >-
+  Hardening the pod itself so a compromised container has as little power as
+  possible.
+image: /post-images/kubernetes-security-workload-security-overview.svg
+date: '2026-07-05T01:33:06.455Z'
+topic: Kubernetes Security
+topicSlug: kubernetes-security
+entrySlug: overview
+order: 50
+group: Workload Security
+groupSlug: workload-security
+nested: true
+source: >-
+  https://raw.githubusercontent.com/adi-param/K8s/main/kubernetes-security/workload-security/README.md
+sourceUrl: >-
+  https://github.com/adi-param/K8s/blob/main/kubernetes-security/workload-security/README.md
+---
+
+> Placeholder page. Content will be added when this topic is refreshed.
+
+Hardening the pod itself so a compromised container has as little power as possible.

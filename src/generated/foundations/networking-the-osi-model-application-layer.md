@@ -3,23 +3,26 @@ title: 'Session, Presentation, and Application (Layers 5 to 7)'
 description: >-
   A beginner friendly explanation of the top of the network stack, where
   conversations, encryption, and everyday protocols like DNS and HTTP live.
+image: /post-images/networking-the-osi-model-application-layer.svg
 date: '2026-07-02T17:03:15+08:00'
 topic: Networking
 topicSlug: networking
 entrySlug: application-layer
 order: 4
 group: The OSI model
+groupSlug: the-osi-model
+nested: true
 source: >-
   https://raw.githubusercontent.com/adi-param/networking-wiki/main/docs/concepts/application-layer.md
 sourceUrl: >-
   https://github.com/adi-param/networking-wiki/blob/main/docs/concepts/application-layer.md
 ---
 
-The lower four layers exist to get your data reliably from one program to another. The top three layers are where that data finally becomes something meaningful: an ongoing conversation, information in a format both sides understand, and the well known services you use every day like websites and email. These are the top layers of the [OSI model](/foundations/networking/osi-model/).
+The lower four layers exist to get your data reliably from one program to another. The top three layers are where that data finally becomes something meaningful: an ongoing conversation, information in a format both sides understand, and the well known services you use every day like websites and email. These are the top layers of the [OSI model](/foundations/networking/the-osi-model/osi-model/).
 
 In real systems these three layers blend together, and the everyday internet model (called TCP/IP) actually treats them as one big "Application" layer. We group them in a single post here for the same reason. All three work with plain **data**, without the special packaging names used lower down.
 
-![Session, Presentation, and Application layers showing DNS, TLS, HTTP, APIs, certificates, and sessions at the top of the OSI model](/post-images/networking-application-layer-body-0.png)
+![Session, Presentation, and Application layers showing DNS, TLS, HTTP, APIs, certificates, and sessions at the top of the OSI model](/post-images/networking-the-osi-model-application-layer-body-0.png)
 
 ## What these three layers do
 
@@ -130,10 +133,10 @@ This style of using plain HTTP requests to fetch and change data is often called
 
 ### Putting it together: loading a web page
 
-The application layer rarely works alone. Here is what actually happens the moment you type `https://example.com` and press enter, and where each step lives in the [OSI model](/foundations/networking/osi-model/):
+The application layer rarely works alone. Here is what actually happens the moment you type `https://example.com` and press enter, and where each step lives in the [OSI model](/foundations/networking/the-osi-model/osi-model/):
 
 1. **DNS lookup (Layer 7).** Your browser asks a resolver for the IP address behind `example.com`.
-2. **TCP handshake ([Layer 4](/foundations/networking/transport-layer/)).** Your browser opens a reliable connection to that IP address using the three way handshake.
+2. **TCP handshake ([Layer 4](/foundations/networking/the-osi-model/transport-layer/)).** Your browser opens a reliable connection to that IP address using the three way handshake.
 3. **TLS setup (Layer 6).** The two sides agree on encryption and the browser checks the certificate, turning the connection secure.
 4. **HTTP request (Layer 7).** Your browser sends `GET /` asking for the page.
 5. **HTTP response (Layer 7).** The server replies with `200 OK` and the page content, and your browser draws it on screen.
@@ -160,6 +163,6 @@ If the program is reachable (a Layer 4 success) but the request still fails, the
 
 ## Related topics
 
-- Start here: [OSI Model](/foundations/networking/osi-model/)
-- The layer below: [The Transport Layer (Layer 4)](/foundations/networking/transport-layer/)
-- A related pattern: [Forward Proxy and Reverse Proxy](/foundations/networking/proxies/)
+- Start here: [OSI Model](/foundations/networking/the-osi-model/osi-model/)
+- The layer below: [The Transport Layer (Layer 4)](/foundations/networking/the-osi-model/transport-layer/)
+- A related pattern: [Forward Proxy and Reverse Proxy](/foundations/networking/beyond-the-layers/proxies/)

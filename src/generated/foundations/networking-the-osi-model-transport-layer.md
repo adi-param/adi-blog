@@ -3,23 +3,26 @@ title: The Transport Layer (Layer 4)
 description: >-
   A beginner friendly explanation of how data reaches the correct program on a
   machine, and the difference between TCP and UDP.
+image: /post-images/networking-the-osi-model-transport-layer.svg
 date: '2026-07-02T17:03:15+08:00'
 topic: Networking
 topicSlug: networking
 entrySlug: transport-layer
 order: 3
 group: The OSI model
+groupSlug: the-osi-model
+nested: true
 source: >-
   https://raw.githubusercontent.com/adi-param/networking-wiki/main/docs/concepts/transport-layer.md
 sourceUrl: >-
   https://github.com/adi-param/networking-wiki/blob/main/docs/concepts/transport-layer.md
 ---
 
-Layer 3 gets your data to the correct machine. But a single machine runs many programs at the same time: a web browser, a music app, a file download, and more. When data arrives, the computer needs to know which of those programs it belongs to. Sorting incoming data into the correct program, and deciding how carefully to deliver it, is the job of Layer 4 of the [OSI model](/foundations/networking/osi-model/).
+Layer 3 gets your data to the correct machine. But a single machine runs many programs at the same time: a web browser, a music app, a file download, and more. When data arrives, the computer needs to know which of those programs it belongs to. Sorting incoming data into the correct program, and deciding how carefully to deliver it, is the job of Layer 4 of the [OSI model](/foundations/networking/the-osi-model/osi-model/).
 
 Layer 4 answers: can the data reach the correct program on the other machine, and how reliable does that delivery need to be?
 
-![Transport layer showing ports delivering data to the correct program, with TCP reliability and UDP fast delivery](/post-images/networking-transport-layer-body-0.png)
+![Transport layer showing ports delivering data to the correct program, with TCP reliability and UDP fast delivery](/post-images/networking-the-osi-model-transport-layer-body-0.png)
 
 ## What this layer does
 
@@ -153,6 +156,6 @@ Layer 3 reaches the right machine. Layer 4 reaches the right program on that mac
 
 ## Related topics
 
-- Start here: [OSI Model](/foundations/networking/osi-model/)
-- The layer below: [The Network Layer (Layer 3)](/foundations/networking/network-layer/)
-- The layer above: [Session, Presentation, and Application (Layers 5 to 7)](/foundations/networking/application-layer/)
+- Start here: [OSI Model](/foundations/networking/the-osi-model/osi-model/)
+- The layer below: [The Network Layer (Layer 3)](/foundations/networking/the-osi-model/network-layer/)
+- The layer above: [Session, Presentation, and Application (Layers 5 to 7)](/foundations/networking/the-osi-model/application-layer/)

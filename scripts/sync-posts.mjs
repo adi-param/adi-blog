@@ -66,6 +66,8 @@ function serializeFoundationFrontmatter(entry) {
   return matter.stringify("", {
     title: required(entry.title, "title", entry.slug),
     description: required(entry.description, "description", entry.slug),
+    // Optional tile image, localized into public/ by the build.
+    ...(entry.image ? { image: entry.image } : {}),
     date: required(entry.date, "date", entry.slug),
     topic: required(entry.topic, "topic", entry.slug),
     topicSlug: required(entry.topicSlug, "topicSlug", entry.slug),
@@ -73,8 +75,12 @@ function serializeFoundationFrontmatter(entry) {
     // Optional explicit ordering for a topic that reads as a sequence. Absent
     // for standalone notes, which the site groups separately and sorts by date.
     ...(Number.isFinite(entry.order) ? { order: entry.order } : {}),
-    // Optional section heading used to group entries within a topic.
+    // Optional section heading used to group entries within a topic. In a
+    // nested topic the group is the module: it gets its own index page and
+    // becomes a URL segment (groupSlug) between the topic and the entry.
     ...(entry.group ? { group: entry.group } : {}),
+    ...(entry.groupSlug ? { groupSlug: entry.groupSlug } : {}),
+    ...(entry.nested ? { nested: true } : {}),
     source: required(entry.source, "source", entry.slug),
     sourceUrl: entry.sourceUrl ?? entry.source,
   });
@@ -220,10 +226,11 @@ function buildUrlMap(posts, foundationEntries) {
     map.set(`${post.sourceName}::${post.filePath}`, `/posts/${post.slug}/`);
   }
   for (const entry of foundationEntries) {
-    map.set(
-      `${entry.sourceName}::${entry.filePath}`,
-      `/foundations/${entry.topicSlug}/${entry.slug}/`
-    );
+    const url =
+      entry.nested && entry.groupSlug
+        ? `/foundations/${entry.topicSlug}/${entry.groupSlug}/${entry.slug}/`
+        : `/foundations/${entry.topicSlug}/${entry.slug}/`;
+    map.set(`${entry.sourceName}::${entry.filePath}`, url);
   }
   return map;
 }
@@ -568,6 +575,9 @@ async function discoverFoundationEntries(source) {
     const fallbackTitle = titleFromPath(filePath);
     const fallbackDescription = `${titleFromMarkdown(parsed.content, fallbackTitle)} reference notes.`;
 
+    const group =
+      typeof foundation?.group === "string" ? foundation.group : undefined;
+
     entries.push({
       slug,
       title: foundation?.title ?? titleFromMarkdown(parsed.content, fallbackTitle),
@@ -579,8 +589,10 @@ async function discoverFoundationEntries(source) {
         new Date().toISOString(),
       topic,
       topicSlug: normalizedTopicSlug,
+      image: typeof foundation?.image === "string" ? foundation.image : undefined,
       order: Number.isFinite(foundation?.order) ? foundation.order : undefined,
-      group: typeof foundation?.group === "string" ? foundation.group : undefined,
+      group,
+      groupSlug: group ? normalizeTopic(group) : undefined,
       source: rawUrl(source, filePath),
       sourceUrl: sourceUrl(source, filePath),
       filePath,
@@ -606,6 +618,15 @@ async function main() {
     throw new Error("sources.yml must contain a top-level sources array.");
   }
 
+  // Topics listed here render as a two-level tree: each `group` becomes a
+  // module with its own index page and a URL segment between topic and entry.
+  // Other topics keep the flat topic/entry layout.
+  const nestedTopics = new Set(
+    Array.isArray(manifest?.nestedTopics)
+      ? manifest.nestedTopics.map(normalizeTopic)
+      : []
+  );
+
   const posts = [];
   const foundationEntries = [];
 
@@ -615,6 +636,15 @@ async function main() {
     required(source.branch, "branch", source.name);
     posts.push(...(await discoverPosts(source)));
     foundationEntries.push(...(await discoverFoundationEntries(source)));
+  }
+
+  for (const entry of foundationEntries) {
+    entry.nested = nestedTopics.has(entry.topicSlug);
+    if (entry.nested && !entry.groupSlug) {
+      throw new Error(
+        `Nested topic entry "${entry.filePath}" must set foundation.group (the module it belongs to).`
+      );
+    }
   }
 
   await clearMarkdownFiles(postsOutputDir);
@@ -664,7 +694,6 @@ async function main() {
   for (const entry of foundationEntries) {
     required(entry.slug, "slug");
 
-    const frontmatter = serializeFoundationFrontmatter(entry);
     const imageCtx = {
       repo: entry.sourceRepo,
       branch: entry.sourceBranch,
@@ -672,9 +701,17 @@ async function main() {
       localRoot: entry.localRoot,
       hasLocalRoot: entry.hasLocalRoot,
     };
+    // Include the module (groupSlug) in the artifact name so entries that share
+    // a slug across modules (e.g. every module's "overview") don't collide.
+    const fileBase = [entry.topicSlug, entry.groupSlug, entry.slug]
+      .filter(Boolean)
+      .join("-");
+    // Localize the tile image (if any) before serializing the frontmatter.
+    entry.image = await localizeImage(entry.image, fileBase, imageCtx);
+    const frontmatter = serializeFoundationFrontmatter(entry);
     const body = await localizeBodyImages(
       stripLeadingH1(entry.content.trim()),
-      `${entry.topicSlug}-${entry.slug}`,
+      fileBase,
       imageCtx
     );
     const content = rewriteMarkdownLinks(
@@ -683,7 +720,7 @@ async function main() {
       entry.sourceName,
       urlMap
     );
-    const outputPath = path.join(foundationOutputDir, `${entry.topicSlug}-${entry.slug}.md`);
+    const outputPath = path.join(foundationOutputDir, `${fileBase}.md`);
 
     await fs.writeFile(outputPath, `${frontmatter.trim()}\n\n${content}\n`);
     console.log(`Synced foundation ${entry.topicSlug}/${entry.slug}`);

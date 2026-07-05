@@ -3,12 +3,15 @@ title: Physical and Data Link (Layers 1 and 2)
 description: >-
   A beginner friendly explanation of how raw signals travel over a cable and how
   devices on the same local network find each other.
+image: /post-images/networking-the-osi-model-physical-and-data-link.svg
 date: '2026-07-02T17:03:15+08:00'
 topic: Networking
 topicSlug: networking
 entrySlug: physical-and-data-link
 order: 1
 group: The OSI model
+groupSlug: the-osi-model
+nested: true
 source: >-
   https://raw.githubusercontent.com/adi-param/networking-wiki/main/docs/concepts/physical-and-data-link.md
 sourceUrl: >-
@@ -17,11 +20,11 @@ sourceUrl: >-
 
 Imagine two laptops plugged into the same box in an office wall. Before any website, app, or internet address matters, two very basic things have to happen. First, your data has to become an actual signal that can travel down the cable. Second, that signal has to reach the correct laptop and not some other device nearby.
 
-Those are the jobs of the bottom two layers of the [OSI model](/foundations/networking/osi-model/). Together they answer one simple question: can two devices on the same local network physically send data to each other? Everything higher up assumes the answer is already yes.
+Those are the jobs of the bottom two layers of the [OSI model](/foundations/networking/the-osi-model/osi-model/). Together they answer one simple question: can two devices on the same local network physically send data to each other? Everything higher up assumes the answer is already yes.
 
 Before we start, one word you will see often. A **protocol** is just an agreed set of rules that two devices both follow so they can understand each other, the same way two people need a shared language to talk.
 
-![Physical and Data Link layers showing bits becoming signals, frames carrying MAC addresses, and a switch delivering data on a local network](/post-images/networking-physical-and-data-link-body-0.png)
+![Physical and Data Link layers showing bits becoming signals, frames carrying MAC addresses, and a switch delivering data on a local network](/post-images/networking-the-osi-model-physical-and-data-link-body-0.png)
 
 ## What these two layers do
 
@@ -83,5 +86,5 @@ Layer 1 gets the signal across the wire. Layer 2 gets it to the right device on 
 
 ## Related topics
 
-- Start here: [OSI Model](/foundations/networking/osi-model/)
-- The layer above: [The Network Layer (Layer 3)](/foundations/networking/network-layer/)
+- Start here: [OSI Model](/foundations/networking/the-osi-model/osi-model/)
+- The layer above: [The Network Layer (Layer 3)](/foundations/networking/the-osi-model/network-layer/)

@@ -3,11 +3,14 @@ title: Forward Proxy and Reverse Proxy
 description: >-
   A practical explanation of proxies, forward proxies, reverse proxies, VPNs,
   load balancers, and ingress controllers.
+image: /post-images/networking-beyond-the-layers-proxies.svg
 date: '2026-06-27T13:55:20+08:00'
 topic: Networking
 topicSlug: networking
 entrySlug: proxies
 group: Beyond the layers
+groupSlug: beyond-the-layers
+nested: true
 source: >-
   https://raw.githubusercontent.com/adi-param/networking-wiki/main/docs/concepts/proxies.md
 sourceUrl: >-
@@ -43,7 +46,7 @@ The two most common patterns are:
 
 The confusing part is that both are "just proxies." The difference is which side they are helping.
 
-![Forward and reverse proxies shown as middle systems, where a forward proxy represents clients and a reverse proxy represents servers](/post-images/networking-proxies-body-0.png)
+![Forward and reverse proxies shown as middle systems, where a forward proxy represents clients and a reverse proxy represents servers](/post-images/networking-beyond-the-layers-proxies-body-0.png)
 
 ## Forward Proxy
 
@@ -55,7 +58,7 @@ Your laptop does not go directly to the website. Instead, it sends the request t
 Laptop -> Forward Proxy -> Website
 ```
 
-![Forward proxy traffic flow](/post-images/networking-proxies-body-1.svg)
+![Forward proxy traffic flow](/post-images/networking-beyond-the-layers-proxies-body-1.svg)
 
 The website sees the proxy making the request. The proxy knows the original laptop, applies company policy, and then decides whether to allow the traffic.
 
@@ -111,7 +114,7 @@ You open a website in your browser. You think you are talking to the application
 Browser -> Reverse Proxy -> Application Server
 ```
 
-![Reverse proxy traffic flow](/post-images/networking-proxies-body-2.svg)
+![Reverse proxy traffic flow](/post-images/networking-beyond-the-layers-proxies-body-2.svg)
 
 The reverse proxy is standing in front of the servers.
 

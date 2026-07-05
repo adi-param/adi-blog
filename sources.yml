@@ -1,3 +1,10 @@
+# Topics whose entries render as a two-level tree: each foundation.group
+# becomes a module with its own index page and a URL segment. Values are
+# topic slugs (the lowercased, hyphenated foundation.topic).
+nestedTopics:
+  - kubernetes-security
+  - networking
+
 sources:
   - name: networking-wiki
     repo: adi-param/networking-wiki
@@ -28,3 +35,14 @@ sources:
     localPath: ../threat-modeling-playbook
     paths:
       - docs/**/*.md
+
+  - name: k8s
+    repo: adi-param/K8s
+    branch: main
+    localPath: ../K8s
+    learningTopic: kubernetes-security
+    # This repo is a project, not a docs site: each topic folder holds real
+    # manifests, scripts, and profiles alongside the README.md that documents
+    # it. Only the README.md pages carry foundation frontmatter and publish.
+    paths:
+      - kubernetes-security/**/*.md

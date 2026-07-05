@@ -21,4 +21,9 @@ export const foundationTopics: Record<string, TopicMeta> = {
     image: "foundations/threat-modeling.svg",
     tagline: "Find and prioritize security risks before attackers do.",
   },
+  "kubernetes-security": {
+    image: "foundations/kubernetes-security.svg",
+    tagline:
+      "Securing a Kubernetes cluster end to end, from identity and RBAC to runtime detection.",
+  },
 };

@@ -4,6 +4,7 @@ description: >-
   A structured reference for using STRIDE to identify spoofing, tampering,
   repudiation, information disclosure, denial of service, and elevation of
   privilege risks.
+image: /post-images/threat-modeling-stride.svg
 date: '2026-07-02T12:54:03+08:00'
 topic: Threat Modeling
 topicSlug: threat-modeling

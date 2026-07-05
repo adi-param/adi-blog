@@ -3,23 +3,26 @@ title: The Network Layer (Layer 3)
 description: >-
   A beginner friendly explanation of how data finds its way between different
   networks, covering IP addresses, subnets, routing, and NAT.
+image: /post-images/networking-the-osi-model-network-layer.svg
 date: '2026-07-02T17:03:15+08:00'
 topic: Networking
 topicSlug: networking
 entrySlug: network-layer
 order: 2
 group: The OSI model
+groupSlug: the-osi-model
+nested: true
 source: >-
   https://raw.githubusercontent.com/adi-param/networking-wiki/main/docs/concepts/network-layer.md
 sourceUrl: >-
   https://github.com/adi-param/networking-wiki/blob/main/docs/concepts/network-layer.md
 ---
 
-The layers below this one can only deliver data to a device on the same local network, like two computers plugged into the same office switch. But most of the time you want to reach a machine on a completely different network, such as a website hosted in another country. Getting data from one network to another is the job of Layer 3 of the [OSI model](/foundations/networking/osi-model/).
+The layers below this one can only deliver data to a device on the same local network, like two computers plugged into the same office switch. But most of the time you want to reach a machine on a completely different network, such as a website hosted in another country. Getting data from one network to another is the job of Layer 3 of the [OSI model](/foundations/networking/the-osi-model/osi-model/).
 
 Layer 3 answers one question: can this data reach the correct network, wherever it is in the world? This is where a lot of the ideas people think of as "how the internet works" actually live, so we will take it slowly.
 
-![Network layer showing packets moving from a local network through a default gateway and routers to a remote network](/post-images/networking-network-layer-body-0.png)
+![Network layer showing packets moving from a local network through a default gateway and routers to a remote network](/post-images/networking-the-osi-model-network-layer-body-0.png)
 
 ## What this layer does
 
@@ -84,6 +87,6 @@ Layer 3 is about reaching the right network. If you can talk to machines on your
 
 ## Related topics
 
-- Start here: [OSI Model](/foundations/networking/osi-model/)
-- The layer below: [Physical and Data Link (Layers 1 and 2)](/foundations/networking/physical-and-data-link/)
-- The layer above: [The Transport Layer (Layer 4)](/foundations/networking/transport-layer/)
+- Start here: [OSI Model](/foundations/networking/the-osi-model/osi-model/)
+- The layer below: [Physical and Data Link (Layers 1 and 2)](/foundations/networking/the-osi-model/physical-and-data-link/)
+- The layer above: [The Transport Layer (Layer 4)](/foundations/networking/the-osi-model/transport-layer/)
