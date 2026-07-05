@@ -1,0 +1,16 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adi">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e1c31"/>
+      <stop offset="1" stop-color="#070f1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- "A" wordmark, drawn geometrically so it needs no font -->
+  <g fill="none" stroke="#eef4ff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M168 384 L256 150 L344 384"/>
+    <path d="M198 312 L314 312"/>
+  </g>
+  <!-- signature orange accent dot -->
+  <circle cx="388" cy="372" r="30" fill="#f97316"/>
+</svg>
