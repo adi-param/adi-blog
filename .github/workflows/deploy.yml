@@ -5,11 +5,6 @@ on:
     branches:
       - main
   workflow_dispatch:
-  # Posts live in other repos and are synced at build time. With no secrets/PATs
-  # in this org, those repos can't trigger a cross-repo build, so rebuild on a
-  # schedule to pick up new/updated posts. Use "Run workflow" for an instant one.
-  schedule:
-    - cron: "0 * * * *"
 
 permissions:
   contents: read
