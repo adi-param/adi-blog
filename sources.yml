@@ -4,6 +4,9 @@
 nestedTopics:
   - kubernetes-security
   - networking
+  - linux-security
+  - cryptography
+  - threat-modeling
 
 sources:
   - name: networking-wiki
@@ -46,3 +49,27 @@ sources:
     # it. Only the README.md pages carry foundation frontmatter and publish.
     paths:
       - kubernetes-security/**/*.md
+
+  - name: linux
+    repo: adi-param/linux
+    branch: main
+    localPath: ../linux
+    learningTopic: linux-security
+    paths:
+      - linux-security/**/*.md
+
+  - name: cryptography
+    repo: adi-param/Cryptography
+    branch: main
+    localPath: ../Cryptography
+    learningTopic: cryptography
+    paths:
+      - cryptography/**/*.md
+
+  - name: threat-modeling
+    repo: adi-param/threat-modeling
+    branch: main
+    localPath: ../threat-modeling
+    learningTopic: threat-modeling
+    paths:
+      - threat-modeling/**/*.md

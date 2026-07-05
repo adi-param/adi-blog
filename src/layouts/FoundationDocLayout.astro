@@ -18,8 +18,9 @@ const { tree, currentKey, base, title, description } = Astro.props;
   <div class="foundation-doc">
     <input id="foundation-nav" class="foundation-nav-input" type="checkbox" hidden />
     <label class="foundation-nav-btn" for="foundation-nav">
-      <span aria-hidden="true">☰</span> {tree.title} contents
+      <span aria-hidden="true">☰</span> Contents
     </label>
+    <label class="foundation-nav-overlay" for="foundation-nav" aria-hidden="true"></label>
     <FoundationSidebar tree={tree} currentKey={currentKey} base={base} />
     <div class="foundation-doc-main">
       <slot />

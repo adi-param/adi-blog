@@ -26,4 +26,14 @@ export const foundationTopics: Record<string, TopicMeta> = {
     tagline:
       "Securing a Kubernetes cluster end to end, from identity and RBAC to runtime detection.",
   },
+  "linux-security": {
+    image: "foundations/linux-security.svg",
+    tagline:
+      "Hardening a Linux host layer by layer, from accounts and permissions to the kernel.",
+  },
+  cryptography: {
+    image: "foundations/cryptography.svg",
+    tagline:
+      "Understanding and correctly using cryptography, from primitives to protocols.",
+  },
 };

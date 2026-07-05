@@ -16,25 +16,10 @@ const palette = {
   paper: "#fbf5e9",
 };
 
+// NOTE: the foundation topic tiles in adi-blog/public/foundations/ are
+// hand-crafted (dark neon style) and intentionally NOT generated here — this
+// script only produces the in-repo doc illustrations.
 const assets = [
-  {
-    out: "adi-blog/public/foundations/kubernetes-security.svg",
-    title: "Kubernetes Security",
-    labels: ["Identity", "Policy", "Runtime"],
-    scene: "shield-cluster",
-  },
-  {
-    out: "adi-blog/public/foundations/networking.svg",
-    title: "Networking",
-    labels: ["Client", "Router", "Service"],
-    scene: "network-path",
-  },
-  {
-    out: "adi-blog/public/foundations/threat-modeling.svg",
-    title: "Threat Modeling",
-    labels: ["Assets", "Threats", "Controls"],
-    scene: "threat-map",
-  },
   {
     out: "K8s/kubernetes-security/overview/assets/overview.svg",
     title: "Kubernetes Security",
@@ -154,6 +139,186 @@ const assets = [
     title: "PASTA",
     labels: ["Scope", "Model", "Risk"],
     scene: "risk-journey",
+  },
+  {
+    out: "linux/linux-security/overview/assets/overview.svg",
+    title: "Linux Security",
+    labels: ["Host", "Risk", "Controls"],
+    scene: "shield-cluster",
+  },
+  {
+    out: "linux/linux-security/getting-started/assets/getting-started.svg",
+    title: "Getting Started",
+    labels: ["Lab VM", "Explore", "Verify"],
+    scene: "cluster-build",
+  },
+  {
+    out: "linux/linux-security/users-and-permissions/assets/users-and-permissions.svg",
+    title: "Users & Permissions",
+    labels: ["User", "Mode", "Sudo"],
+    scene: "identity-flow",
+  },
+  {
+    out: "linux/linux-security/processes-and-privileges/assets/processes-and-privileges.svg",
+    title: "Processes & Privileges",
+    labels: ["Process", "Caps", "Syscall"],
+    scene: "workload-boxes",
+  },
+  {
+    out: "linux/linux-security/filesystem-security/assets/filesystem-security.svg",
+    title: "Filesystem Security",
+    labels: ["Mount", "LUKS", "Integrity"],
+    scene: "secret-vault",
+  },
+  {
+    out: "linux/linux-security/network-hardening/assets/network-hardening.svg",
+    title: "Network Hardening",
+    labels: ["Firewall", "SSH", "Ports"],
+    scene: "network-path",
+  },
+  {
+    out: "linux/linux-security/mandatory-access-control/assets/mandatory-access-control.svg",
+    title: "Mandatory Access Control",
+    labels: ["Label", "Policy", "Deny"],
+    scene: "policy-gate",
+  },
+  {
+    out: "linux/linux-security/system-hardening/assets/system-hardening.svg",
+    title: "System Hardening",
+    labels: ["Boot", "Sysctl", "CIS"],
+    scene: "hardened-towers",
+  },
+  {
+    out: "linux/linux-security/logging-and-auditing/assets/logging-and-auditing.svg",
+    title: "Logging & Auditing",
+    labels: ["Journal", "Auditd", "Detect"],
+    scene: "detection-loop",
+  },
+  {
+    out: "linux/linux-security/summary/assets/summary.svg",
+    title: "Summary",
+    labels: ["Checklist", "Gaps", "Next"],
+    scene: "summary-board",
+  },
+  {
+    out: "Cryptography/cryptography/overview/assets/overview.svg",
+    title: "Cryptography",
+    labels: ["Goals", "Primitives", "Protocols"],
+    scene: "shield-cluster",
+  },
+  {
+    out: "Cryptography/cryptography/getting-started/assets/getting-started.svg",
+    title: "Getting Started",
+    labels: ["Toolkit", "Encrypt", "Verify"],
+    scene: "cluster-build",
+  },
+  {
+    out: "Cryptography/cryptography/foundations/assets/foundations.svg",
+    title: "Foundations",
+    labels: ["Goals", "Entropy", "Keys"],
+    scene: "access-gates",
+  },
+  {
+    out: "Cryptography/cryptography/symmetric-encryption/assets/symmetric-encryption.svg",
+    title: "Symmetric Encryption",
+    labels: ["Key", "Mode", "AEAD"],
+    scene: "secret-vault",
+  },
+  {
+    out: "Cryptography/cryptography/hashing-and-integrity/assets/hashing-and-integrity.svg",
+    title: "Hashing & Integrity",
+    labels: ["Hash", "HMAC", "Argon2"],
+    scene: "supply-chain",
+  },
+  {
+    out: "Cryptography/cryptography/asymmetric-cryptography/assets/asymmetric-cryptography.svg",
+    title: "Asymmetric Cryptography",
+    labels: ["Public", "Private", "Sign"],
+    scene: "identity-flow",
+  },
+  {
+    out: "Cryptography/cryptography/pki-and-tls/assets/pki-and-tls.svg",
+    title: "PKI & TLS",
+    labels: ["Cert", "Chain", "Handshake"],
+    scene: "proxy-flow",
+  },
+  {
+    out: "Cryptography/cryptography/key-management/assets/key-management.svg",
+    title: "Key Management",
+    labels: ["Generate", "Rotate", "KMS"],
+    scene: "policy-gate",
+  },
+  {
+    out: "Cryptography/cryptography/attacks-and-pitfalls/assets/attacks-and-pitfalls.svg",
+    title: "Attacks & Pitfalls",
+    labels: ["Oracle", "Timing", "PQC"],
+    scene: "threat-map",
+  },
+  {
+    out: "Cryptography/cryptography/summary/assets/summary.svg",
+    title: "Summary",
+    labels: ["Checklist", "Gaps", "Next"],
+    scene: "summary-board",
+  },
+  {
+    out: "threat-modeling/threat-modeling/overview/assets/overview.svg",
+    title: "Threat Modeling",
+    labels: ["Assets", "Threats", "Controls"],
+    scene: "threat-map",
+  },
+  {
+    out: "threat-modeling/threat-modeling/getting-started/assets/getting-started.svg",
+    title: "Getting Started",
+    labels: ["Target", "Model", "Tools"],
+    scene: "cluster-build",
+  },
+  {
+    out: "threat-modeling/threat-modeling/foundations/assets/foundations.svg",
+    title: "Foundations",
+    labels: ["Assets", "Attackers", "Risk"],
+    scene: "access-gates",
+  },
+  {
+    out: "threat-modeling/threat-modeling/decomposition/assets/decomposition.svg",
+    title: "Decomposition",
+    labels: ["DFD", "Boundary", "Entry"],
+    scene: "network-path",
+  },
+  {
+    out: "threat-modeling/threat-modeling/methodologies/assets/methodologies.svg",
+    title: "Methodologies",
+    labels: ["STRIDE", "Trees", "PASTA"],
+    scene: "threat-map",
+  },
+  {
+    out: "threat-modeling/threat-modeling/prioritization/assets/prioritization.svg",
+    title: "Prioritization",
+    labels: ["Rate", "Score", "Decide"],
+    scene: "risk-journey",
+  },
+  {
+    out: "threat-modeling/threat-modeling/mitigations/assets/mitigations.svg",
+    title: "Mitigations",
+    labels: ["Control", "Require", "Validate"],
+    scene: "policy-gate",
+  },
+  {
+    out: "threat-modeling/threat-modeling/process-integration/assets/process-integration.svg",
+    title: "Process Integration",
+    labels: ["Sprint", "As Code", "Review"],
+    scene: "detection-loop",
+  },
+  {
+    out: "threat-modeling/threat-modeling/case-studies/assets/case-studies.svg",
+    title: "Case Studies",
+    labels: ["Web App", "Cluster", "Pipeline"],
+    scene: "supply-chain",
+  },
+  {
+    out: "threat-modeling/threat-modeling/summary/assets/summary.svg",
+    title: "Summary",
+    labels: ["Checklist", "Gaps", "Next"],
+    scene: "summary-board",
   },
 ];
 
@@ -334,9 +499,12 @@ function svg(asset, index) {
 `;
 }
 
+// Offset keeps seeds/palette rotation stable for assets generated before the
+// hand-crafted topic tiles were removed from this list.
+const INDEX_OFFSET = 3;
 for (const [index, asset] of assets.entries()) {
   const out = path.join(ROOT, asset.out);
   await fs.mkdir(path.dirname(out), { recursive: true });
-  await fs.writeFile(out, svg(asset, index), "utf8");
+  await fs.writeFile(out, svg(asset, index + INDEX_OFFSET), "utf8");
   console.log(asset.out);
 }
