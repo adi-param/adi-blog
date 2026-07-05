@@ -421,36 +421,15 @@ html[data-theme="dark"] .theme-icon-moon {
   }
 }
 
-/* Compact topic list (thumbnail + name), used in the sidebar */
+/* Home sidebar: full topic tiles stacked in a single column (image on top,
+   text underneath) — the same card as the Foundations index, just 1-wide. */
 .foundation-grid.is-compact {
   grid-template-columns: 1fr;
-  gap: 8px;
+  gap: 16px;
   padding: 0;
 }
 
-.is-compact .foundation-card {
-  grid-template-rows: none;
-  grid-template-columns: 46px 1fr;
-  align-items: center;
-  border-radius: 10px;
-}
-
-.is-compact .foundation-card-media {
-  aspect-ratio: 1 / 1;
-  height: 100%;
-  min-height: 46px;
-}
-
-.is-compact .foundation-card-body {
-  padding: 8px 12px;
-  gap: 0;
-}
-
-.is-compact .foundation-card h2 {
-  font-size: 0.98rem;
-  line-height: 1.2;
-}
-
+/* Home tiles show image + title only (no tagline or entry count). */
 .is-compact .foundation-card p,
 .is-compact .foundation-card span {
   display: none;
