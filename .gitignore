@@ -3,6 +3,7 @@ dist/
 .astro/
 .generated/
 src/content/posts/
+src/generated/
 public/post-images/
 .DS_Store
 npm-debug.log*
