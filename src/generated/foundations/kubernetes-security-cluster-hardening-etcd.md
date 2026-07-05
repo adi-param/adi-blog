@@ -2,7 +2,7 @@
 title: etcd
 description: Protecting the datastore that holds every cluster secret and object.
 image: /post-images/kubernetes-security-cluster-hardening-overview.svg
-date: '2026-07-05T01:33:05.711Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: etcd

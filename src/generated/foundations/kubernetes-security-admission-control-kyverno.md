@@ -4,7 +4,7 @@ description: >-
   A Kubernetes native policy engine for validating, mutating, and generating
   resources.
 image: /post-images/kubernetes-security-admission-control-overview.svg
-date: '2026-07-05T01:33:05.356Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: kyverno

@@ -2,7 +2,7 @@
 title: Next Learning Path
 description: Where to go after this foundation to keep building your security skills.
 image: /post-images/kubernetes-security-summary-further-reading.svg
-date: '2026-07-05T01:33:06.312Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: next-learning-path

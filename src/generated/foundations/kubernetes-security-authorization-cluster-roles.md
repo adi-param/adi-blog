@@ -2,7 +2,7 @@
 title: ClusterRoles
 description: Cluster wide permission sets for resources that live outside any namespace.
 image: /post-images/kubernetes-security-authorization-overview.svg
-date: '2026-07-05T01:33:05.455Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: cluster-roles

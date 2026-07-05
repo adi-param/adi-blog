@@ -4,7 +4,7 @@ description: >-
   Role based access control: the primary way to grant least privilege access in
   a cluster.
 image: /post-images/kubernetes-security-authorization-overview.svg
-date: '2026-07-05T01:33:05.590Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: rbac

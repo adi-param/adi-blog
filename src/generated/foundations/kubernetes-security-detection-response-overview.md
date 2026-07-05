@@ -2,7 +2,7 @@
 title: Overview
 description: 'Assuming breach: how to see what is happening in a cluster and respond to it.'
 image: /post-images/kubernetes-security-detection-response-overview.svg
-date: '2026-07-05T01:33:05.755Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: overview

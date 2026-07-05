@@ -2,7 +2,7 @@
 title: Ingress
 description: Controlling and securing traffic entering the cluster.
 image: /post-images/kubernetes-security-network-security-overview.svg
-date: '2026-07-05T01:33:06.107Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: ingress

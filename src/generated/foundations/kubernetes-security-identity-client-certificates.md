@@ -4,7 +4,7 @@ description: >-
   Authenticating to the API server with x509 client certificates, and why they
   are hard to revoke.
 image: /post-images/kubernetes-security-identity-overview.svg
-date: '2026-07-05T01:33:05.923Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: client-certificates

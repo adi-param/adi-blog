@@ -4,7 +4,7 @@ description: >-
   Generating a software bill of materials to know exactly what is inside an
   image.
 image: /post-images/kubernetes-security-supply-chain-security-overview.svg
-date: '2026-07-05T01:33:06.434Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: sbom

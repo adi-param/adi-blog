@@ -2,7 +2,7 @@
 title: Image Scanning
 description: Finding known vulnerabilities in container images before and after deployment.
 image: /post-images/kubernetes-security-supply-chain-security-overview.svg
-date: '2026-07-05T01:33:06.354Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: image-scanning

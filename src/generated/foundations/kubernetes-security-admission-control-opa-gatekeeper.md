@@ -4,7 +4,7 @@ description: >-
   Policy as code with Open Policy Agent using constraint templates and
   constraints.
 image: /post-images/kubernetes-security-admission-control-overview.svg
-date: '2026-07-05T01:33:05.375Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: opa-gatekeeper

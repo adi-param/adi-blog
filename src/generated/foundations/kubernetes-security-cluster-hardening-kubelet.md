@@ -2,7 +2,7 @@
 title: Kubelet
 description: Locking down the node agent so a compromised node cannot be used to pivot.
 image: /post-images/kubernetes-security-cluster-hardening-overview.svg
-date: '2026-07-05T01:33:05.733Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: kubelet

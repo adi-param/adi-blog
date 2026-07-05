@@ -4,7 +4,7 @@ description: >-
   How Kubernetes decides what an authenticated identity is allowed to do, and
   the authorization modes the API server chains together.
 image: /post-images/kubernetes-security-authorization-overview.svg
-date: '2026-07-05T01:33:05.435Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: overview

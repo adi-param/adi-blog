@@ -4,7 +4,7 @@ description: >-
   Attesting how an artifact was built to defend against tampered build
   pipelines.
 image: /post-images/kubernetes-security-supply-chain-security-overview.svg
-date: '2026-07-05T01:33:06.411Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: provenance

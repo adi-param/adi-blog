@@ -2,7 +2,7 @@
 title: Runtime Detection
 description: Spotting and stopping malicious behaviour in running workloads.
 image: /post-images/kubernetes-security-detection-response-overview.svg
-date: '2026-07-05T01:33:05.819Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: runtime-detection

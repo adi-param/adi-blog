@@ -2,7 +2,7 @@
 title: Overview
 description: How Kubernetes stores sensitive data and why base64 is not encryption.
 image: /post-images/kubernetes-security-secrets-management-overview.svg
-date: '2026-07-05T01:33:06.183Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: overview

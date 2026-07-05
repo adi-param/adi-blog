@@ -2,7 +2,7 @@
 title: Kubernetes Secrets
 description: 'The built in Secret object, encryption at rest, and its limitations.'
 image: /post-images/kubernetes-security-secrets-management-overview.svg
-date: '2026-07-05T01:33:06.226Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: kubernetes-secrets

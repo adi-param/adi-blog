@@ -1,201 +1,87 @@
 ---
-import BaseLayout from "../../../layouts/BaseLayout.astro";
+import FoundationDocLayout from "../../../layouts/FoundationDocLayout.astro";
+import {
+  buildTopicTree,
+  entryKey,
+  indexEntryOf,
+  topicEntries,
+  type FoundationEntry,
+} from "../../../lib/foundations";
 
 export async function getStaticPaths() {
   const entries = Object.values(
     import.meta.glob("../../../generated/foundations/*.md", { eager: true })
-  );
+  ) as FoundationEntry[];
+  const base = import.meta.env.BASE_URL;
 
   const paths = [];
+  const slugs = [...new Set(entries.map((e) => e.frontmatter.topicSlug))];
 
-  // Leaf content pages. Flat topics live at /topic/slug; nested topics insert
-  // the module segment: /topic/groupSlug/slug.
-  for (const entry of entries) {
-    const fm = entry.frontmatter;
-    const path =
-      fm.nested && fm.groupSlug
-        ? `${fm.groupSlug}/${fm.entrySlug}`
-        : fm.entrySlug;
-    paths.push({
-      params: { topic: fm.topicSlug, path },
-      props: { kind: "leaf", entry },
-    });
-  }
+  for (const slug of entries.length ? slugs : []) {
+    const items = topicEntries(entries, slug);
+    const tree = buildTopicTree(entries, slug, base);
+    const indexKey = entryKey(indexEntryOf(items).frontmatter);
 
-  // Module index pages for nested topics, one per module: /topic/groupSlug.
-  const modules = new Map<
-    string,
-    {
-      topicSlug: string;
-      topic: string;
-      groupSlug: string;
-      title: string;
-      items: {
-        slug: string;
-        title: string;
-        description: string;
-        order: number | null;
-        date: string;
-      }[];
-    }
-  >();
+    for (const entry of items) {
+      const fm = entry.frontmatter;
+      const key = entryKey(fm);
+      // The index entry is rendered at the topic root, not as its own page.
+      if (key === indexKey) continue;
 
-  for (const entry of entries) {
-    const fm = entry.frontmatter;
-    if (!fm.nested || !fm.groupSlug) continue;
-    const key = `${fm.topicSlug}/${fm.groupSlug}`;
-    if (!modules.has(key)) {
-      modules.set(key, {
-        topicSlug: fm.topicSlug,
-        topic: fm.topic,
-        groupSlug: fm.groupSlug,
-        title: fm.group,
-        items: [],
+      const path =
+        fm.nested && fm.groupSlug
+          ? `${fm.groupSlug}/${fm.entrySlug}`
+          : fm.entrySlug;
+
+      paths.push({
+        params: { topic: slug, path },
+        props: { tree, entry, currentKey: key },
       });
     }
-    modules.get(key)!.items.push({
-      slug: fm.entrySlug,
-      title: fm.title,
-      description: fm.description,
-      image: typeof fm.image === "string" ? fm.image : null,
-      order: typeof fm.order === "number" ? fm.order : null,
-      date: fm.date,
-    });
-  }
-
-  for (const module of modules.values()) {
-    // Leaves render as tiles, ordered entries first (by order), then newest.
-    const tiles = [...module.items].sort((a, b) => {
-      if (a.order !== null && b.order !== null) return a.order - b.order;
-      if (a.order !== null) return -1;
-      if (b.order !== null) return 1;
-      return new Date(b.date).valueOf() - new Date(a.date).valueOf();
-    });
-
-    paths.push({
-      params: { topic: module.topicSlug, path: module.groupSlug },
-      props: {
-        kind: "module",
-        module: {
-          topicSlug: module.topicSlug,
-          topic: module.topic,
-          groupSlug: module.groupSlug,
-          title: module.title,
-          tiles,
-        },
-      },
-    });
   }
 
   return paths;
 }
 
-const { kind } = Astro.props;
+const { tree, entry, currentKey } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+
+const { Content, headings = [], frontmatter } = entry;
+const tableOfContents = headings.filter((heading) => heading.depth === 2);
+const eyebrow = frontmatter.group ?? frontmatter.topic;
 ---
 
-{
-  kind === "module" &&
-    (() => {
-      const { module } = Astro.props;
-      const href = (slug: string) =>
-        `${base}foundations/${module.topicSlug}/${module.groupSlug}/${slug}/`;
-      const description =
-        module.tiles[0]?.description ?? `${module.title} reference notes.`;
-      return (
-        <BaseLayout title={`${module.title} | Adi`} description={description}>
-          <section class="page-header foundation-header">
-            <a
-              class="back-link"
-              href={`${base}foundations/${module.topicSlug}/`}
-            >
-              Back to {module.topic}
-            </a>
-            <p class="eyebrow">{module.topic}</p>
-            <h1>{module.title}</h1>
-          </section>
+<FoundationDocLayout
+  tree={tree}
+  currentKey={currentKey}
+  base={base}
+  title={`${frontmatter.title} | Adi`}
+  description={frontmatter.description}
+>
+  <header class="foundation-doc-header">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{frontmatter.title}</h1>
+    <p class="lead">{frontmatter.description}</p>
+  </header>
 
-          <section class="foundation-theme" aria-label={module.title}>
-            <div class="foundation-grid">
-              {module.tiles.map((item) => (
-                <article class="foundation-card">
-                  <a
-                    class="foundation-card-media"
-                    href={href(item.slug)}
-                    aria-label={item.title}
-                  >
-                    {item.image ? (
-                      <img
-                        src={`${base}${item.image.replace(/^\//, "")}`}
-                        alt=""
-                        loading="lazy"
-                      />
-                    ) : (
-                      <span class="foundation-card-fallback" aria-hidden="true">
-                        {item.title.charAt(0)}
-                      </span>
-                    )}
-                  </a>
-                  <div class="foundation-card-body">
-                    <h2>
-                      <a href={href(item.slug)}>{item.title}</a>
-                    </h2>
-                    {item.description && <p>{item.description}</p>}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        </BaseLayout>
-      );
-    })()
-}
+  {
+    tableOfContents.length > 2 && (
+      <nav class="post-toc" aria-label="Table of contents">
+        <h2>On this page</h2>
+        <ol>
+          {tableOfContents.map((heading) => (
+            <li>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )
+  }
 
-{
-  kind === "leaf" &&
-    (() => {
-      const { entry } = Astro.props;
-      const fm = entry.frontmatter;
-      const { Content, headings = [] } = entry;
-      const tableOfContents = headings.filter((heading) => heading.depth === 2);
-      // Nested entries return to their module; flat entries to the topic.
-      const backHref =
-        fm.nested && fm.groupSlug
-          ? `${base}foundations/${fm.topicSlug}/${fm.groupSlug}/`
-          : `${base}foundations/${fm.topicSlug}/`;
-      const backLabel = fm.nested && fm.group ? fm.group : fm.topic;
-      return (
-        <BaseLayout title={`${fm.title} | Adi`} description={fm.description}>
-          <article class="foundation-page">
-            <header class="post-header">
-              <a class="back-link" href={backHref}>
-                Back to {backLabel}
-              </a>
-              <p class="eyebrow">{fm.topic}</p>
-              <h1>{fm.title}</h1>
-              <p>{fm.description}</p>
-            </header>
-
-            {tableOfContents.length > 2 && (
-              <nav class="post-toc" aria-label="Table of contents">
-                <h2>On this page</h2>
-                <ol>
-                  {tableOfContents.map((heading) => (
-                    <li>
-                      <a href={`#${heading.slug}`}>{heading.text}</a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            )}
-
-            <div class="content foundation-content">
-              <Content />
-            </div>
-          </article>
-        </BaseLayout>
-      );
-    })()
-}
+  <div class="content foundation-content">
+    <Content />
+  </div>
+</FoundationDocLayout>

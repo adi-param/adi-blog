@@ -2,7 +2,7 @@
 title: Overview
 description: Securing the control plane components that the rest of the cluster trusts.
 image: /post-images/kubernetes-security-cluster-hardening-overview.svg
-date: '2026-07-05T01:33:05.636Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: overview

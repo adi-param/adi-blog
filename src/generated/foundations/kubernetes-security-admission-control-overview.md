@@ -4,7 +4,7 @@ description: >-
   How admission controllers inspect, mutate, and reject requests after
   authentication and authorization but before persistence.
 image: /post-images/kubernetes-security-admission-control-overview.svg
-date: '2026-07-05T01:33:05.335Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: overview

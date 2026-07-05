@@ -1,53 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="525" viewBox="0 0 1200 525" role="img" aria-label="Threat Modeling">
   <defs>
-    <filter id="paper-2" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="9" result="noise"/>
-      <feColorMatrix in="noise" type="saturate" values="0"/>
-      <feComponentTransfer>
-        <feFuncA type="table" tableValues="0 0.06"/>
-      </feComponentTransfer>
-      <feBlend in="SourceGraphic" mode="multiply"/>
-    </filter>
-    <filter id="sketch-2" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#24383b" flood-opacity=".12"/>
+    <linearGradient id="tbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1030"/>
+      <stop offset="0.6" stop-color="#2a1030"/>
+      <stop offset="1" stop-color="#3a0f1c"/>
+    </linearGradient>
+    <radialGradient id="tspot" cx="0.72" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#f43f5e" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tshield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="tglow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <style>
-    .paper { fill: #fbf5e9; filter: url(#paper-2); }
-    .wash { opacity: .36; }
-    .dash, .thin, .accent-line { fill: none; stroke: #24383b; stroke-linecap: round; stroke-linejoin: round; }
-    .dash { stroke-width: 4; stroke-dasharray: 13 16; }
-    .thin { stroke-width: 4; }
-    .accent-line { stroke: #347c7a; stroke-width: 5; }
-    .node, .tower, .label { filter: url(#sketch-2); }
-    .node *,.tower { stroke-width: 4; }
-    .tower { rx: 8; }
-    .label rect { fill: rgba(251,245,233,.88); stroke: #347c7a; stroke-width: 3; }
-    .label text { fill: #24383b; font: 700 24px ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .title { fill: #24383b; font: 800 38px ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  </style>
-  <rect class="paper" width="1200" height="525"/>
-  <ellipse class="wash" cx="190" cy="155" rx="118" ry="86" fill="#efc66f"/>
-  <ellipse class="wash" cx="630" cy="305" rx="170" ry="105" fill="#a8cdb4"/>
-  <ellipse class="wash" cx="980" cy="145" rx="120" ry="86" fill="#b9d2e7"/>
-  <path d="M85 414 C230 458 312 382 448 425 S715 482 877 414 S1040 390 1122 428" fill="none" stroke="#c8bda8" stroke-width="4" opacity=".45"/>
-  <text class="title" x="64" y="72">Threat Modeling</text>
-  
-      <path class="dash" d="M205 240 C320 125 460 300 590 190 S780 125 960 250"/>
-      <g class="node" transform="translate(235 250)"><path d="M-32 -44 H18 L36 -26 V44 H-32 Z" fill="#6fb6b2" stroke="#24383b"/><path d="M18 -44 V-26 H36 M-15 -8 H16 M-15 12 H20" class="thin"/></g>
-      <g class="node" transform="translate(500 205)"><circle cx="-10" cy="-10" r="34" fill="#e48d72" stroke="#24383b"/><path d="M17 17 L48 48" class="thin"/><path d="M-24 -8 H5 M-24 9 H12" class="thin"/></g>
-      <g class="node" transform="translate(785 220)"><path d="M0 -38 L36 -24 L36 10 Q36 44 0 60 Q-36 44 -36 10 L-36 -24 Z" fill="#efc66f" stroke="#24383b"/><path d="M-15 13 L-3 26 L21 -10" class="thin"/></g>
-      <path class="accent-line" d="M865 140 q50 30 8 75"/>
-  <g class="label" transform="translate(90 108)">
-    <rect x="0" y="0" width="160" height="46" rx="10"/>
-    <text x="80" y="30" text-anchor="middle">Assets</text>
+  <rect width="1200" height="525" fill="url(#tbg)"/>
+  <rect width="1200" height="525" fill="url(#tspot)"/>
+
+  <!-- attack tree (right) -->
+  <g stroke="#fb923c" stroke-width="2.5" stroke-opacity="0.65" fill="none" stroke-linecap="round">
+    <path d="M760 120 L640 220 M760 120 L880 220 M640 220 L575 335 M640 220 L705 335 M880 220 L830 335 M880 220 L955 335"/>
   </g>
-  <g class="label" transform="translate(510 70)">
-    <rect x="0" y="0" width="160" height="46" rx="10"/>
-    <text x="80" y="30" text-anchor="middle">Threats</text>
+  <g fill="#fbbf24">
+    <circle cx="760" cy="120" r="16" filter="url(#tglow)"/>
+    <circle cx="640" cy="220" r="12"/><circle cx="880" cy="220" r="12"/>
+    <circle cx="575" cy="335" r="10"/><circle cx="705" cy="335" r="10"/><circle cx="830" cy="335" r="10"/>
   </g>
-  <g class="label" transform="translate(885 365)">
-    <rect x="0" y="0" width="160" height="46" rx="10"/>
-    <text x="80" y="30" text-anchor="middle">Controls</text>
+  <!-- compromised leaf: red with crosshair -->
+  <g>
+    <circle cx="955" cy="335" r="15" fill="#ef4444" filter="url(#tglow)"/>
+    <circle cx="955" cy="335" r="26" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-opacity="0.8"/>
+    <path d="M955 300 V318 M955 352 V370 M920 335 H938 M972 335 H990" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- shield (left) -->
+  <g transform="translate(340 262)">
+    <path d="M0 -150 L118 -108 V6 Q118 118 0 168 Q-118 118 -118 6 V-108 Z" fill="url(#tshield)" stroke="#c4b5fd" stroke-width="4"/>
+    <path d="M0 -150 L118 -108 V6 Q118 118 0 168 Q-118 118 -118 6 V-108 Z" fill="#ffffff" fill-opacity="0.06"/>
+    <path d="M-46 6 L-12 44 L54 -40" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

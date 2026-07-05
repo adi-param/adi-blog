@@ -2,7 +2,7 @@
 title: CIS Benchmark
 description: Measuring a cluster against the CIS Kubernetes Benchmark with kube-bench.
 image: /post-images/kubernetes-security-cluster-hardening-overview.svg
-date: '2026-07-05T01:33:05.680Z'
+date: '2026-07-05T09:49:37+08:00'
 topic: Kubernetes Security
 topicSlug: kubernetes-security
 entrySlug: cis-benchmark

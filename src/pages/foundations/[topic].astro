@@ -1,243 +1,68 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import FoundationDocLayout from "../../layouts/FoundationDocLayout.astro";
+import {
+  buildTopicTree,
+  indexEntryOf,
+  topicEntries,
+  type FoundationEntry,
+} from "../../lib/foundations";
 
 export async function getStaticPaths() {
-  const foundationEntries = Object.values(
+  const entries = Object.values(
     import.meta.glob("../../generated/foundations/*.md", { eager: true })
-  );
+  ) as FoundationEntry[];
+  const base = import.meta.env.BASE_URL;
 
-  // A topic is nested when any of its entries opt into the module layout.
-  const topicsMap = new Map<string, { title: string; nested: boolean }>();
-  for (const entry of foundationEntries) {
-    const fm = entry.frontmatter;
-    const existing = topicsMap.get(fm.topicSlug);
-    topicsMap.set(fm.topicSlug, {
-      title: fm.topic,
-      nested: (existing?.nested ?? false) || Boolean(fm.nested),
-    });
-  }
+  const slugs = [...new Set(entries.map((e) => e.frontmatter.topicSlug))];
 
-  return [...topicsMap].map(([slug, { title, nested }]) => {
-    const topicEntries = foundationEntries.filter(
-      (entry) => entry.frontmatter.topicSlug === slug
-    );
-
-    // Nested topics render as a grid of module tiles; each links to its own
-    // index page. The module's lead (lowest-order) entry supplies its
-    // description and tile image.
-    if (nested) {
-      const moduleMap = new Map<
-        string,
-        {
-          slug: string;
-          title: string;
-          items: {
-            order: number | null;
-            description: string;
-            image: string | null;
-          }[];
-        }
-      >();
-
-      for (const entry of topicEntries) {
-        const fm = entry.frontmatter;
-        if (!fm.groupSlug) continue;
-        if (!moduleMap.has(fm.groupSlug)) {
-          moduleMap.set(fm.groupSlug, {
-            slug: fm.groupSlug,
-            title: fm.group,
-            items: [],
-          });
-        }
-        moduleMap.get(fm.groupSlug)!.items.push({
-          order: typeof fm.order === "number" ? fm.order : null,
-          description: fm.description,
-          image: typeof fm.image === "string" ? fm.image : null,
-        });
-      }
-
-      const modules = [...moduleMap.values()]
-        .map((mod) => {
-          const ordered = mod.items
-            .filter((item) => item.order !== null)
-            .sort((a, b) => (a.order as number) - (b.order as number));
-          const lead = ordered[0] ?? mod.items[0];
-          return {
-            slug: mod.slug,
-            title: mod.title,
-            description: lead?.description ?? "",
-            image: lead?.image ?? null,
-            count: mod.items.length,
-            rank: ordered.length ? (ordered[0].order as number) : Infinity,
-          };
-        })
-        .sort((a, b) => a.rank - b.rank || a.title.localeCompare(b.title));
-
-      return {
-        params: { topic: slug },
-        props: { topic: { slug, title }, nested: true, modules, groups: [] },
-      };
-    }
-
-    // Flat topics render their entries as tiles, bucketed by group heading and
-    // ordered within each group (ordered entries first, then newest).
-    const items = topicEntries.map((entry) => ({
-      slug: entry.frontmatter.entrySlug,
-      title: entry.frontmatter.title,
-      description: entry.frontmatter.description,
-      image:
-        typeof entry.frontmatter.image === "string"
-          ? entry.frontmatter.image
-          : null,
-      order:
-        typeof entry.frontmatter.order === "number"
-          ? entry.frontmatter.order
-          : null,
-      group:
-        typeof entry.frontmatter.group === "string"
-          ? entry.frontmatter.group
-          : null,
-      date: entry.frontmatter.date,
-    }));
-
-    const buckets = new Map<
-      string,
-      { labeled: boolean; items: typeof items }
-    >();
-    for (const item of items) {
-      const name = item.group ?? "";
-      if (!buckets.has(name)) {
-        buckets.set(name, { labeled: Boolean(item.group), items: [] });
-      }
-      buckets.get(name)!.items.push(item);
-    }
-
-    const minOrder = (entries: typeof items) =>
-      entries.reduce(
-        (min, e) => (e.order !== null ? Math.min(min, e.order) : min),
-        Infinity
-      );
-
-    const groups = [...buckets.entries()]
-      .map(([name, { labeled, items: entries }], index) => {
-        const sorted = [...entries].sort((a, b) => {
-          if (a.order !== null && b.order !== null) return a.order - b.order;
-          if (a.order !== null) return -1;
-          if (b.order !== null) return 1;
-          return new Date(b.date).valueOf() - new Date(a.date).valueOf();
-        });
-        return { name, labeled, items: sorted, rank: minOrder(entries), index };
-      })
-      .sort((a, b) => a.rank - b.rank || a.index - b.index);
-
-    // Only label group headings when there is real grouping to show.
-    const showHeadings = groups.length > 1 || groups.some((g) => g.labeled);
-
+  return slugs.map((slug) => {
+    const tree = buildTopicTree(entries, slug, base);
+    const indexEntry = indexEntryOf(topicEntries(entries, slug));
     return {
       params: { topic: slug },
-      props: {
-        topic: { slug, title },
-        nested: false,
-        modules: [],
-        groups: groups.map((g) => ({ ...g, showHeading: showHeadings && g.labeled })),
-      },
+      props: { tree, indexEntry },
     };
   });
 }
 
-const { topic, nested, modules, groups } = Astro.props;
+const { tree, indexEntry } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
-const moduleHref = (slug: string) => `${base}foundations/${topic.slug}/${slug}/`;
-const leafHref = (slug: string) => `${base}foundations/${topic.slug}/${slug}/`;
-const total = nested ? modules.length : groups.reduce((n, g) => n + g.items.length, 0);
-const description = nested
-  ? (modules[0]?.description ?? `${topic.title} reference notes.`)
-  : (groups[0]?.items[0]?.description ?? `${topic.title} reference notes.`);
+
+const { Content, headings = [], frontmatter } = indexEntry;
+const tableOfContents = headings.filter((heading) => heading.depth === 2);
 ---
 
-<BaseLayout title={`${topic.title} | Adi`} description={description}>
-  <section class="page-header foundation-header">
+<FoundationDocLayout
+  tree={tree}
+  currentKey={tree.indexKey}
+  base={base}
+  title={`${tree.title} | Adi`}
+  description={frontmatter.description}
+>
+  <header class="foundation-doc-header">
     <p class="eyebrow">Foundations</p>
-    <h1>{topic.title}</h1>
-  </section>
+    <h1>{tree.title}</h1>
+    <p class="lead">{frontmatter.description}</p>
+  </header>
 
   {
-    nested && (
-      <section class="foundation-theme" aria-label="Modules">
-        <div class="foundation-grid">
-          {modules.map((module) => (
-            <article class="foundation-card">
-              <a
-                class="foundation-card-media"
-                href={moduleHref(module.slug)}
-                aria-label={module.title}
-              >
-                {module.image ? (
-                  <img src={`${base}${module.image.replace(/^\//, "")}`} alt="" loading="lazy" />
-                ) : (
-                  <span class="foundation-card-fallback" aria-hidden="true">
-                    {module.title.charAt(0)}
-                  </span>
-                )}
-              </a>
-              <div class="foundation-card-body">
-                <h2>
-                  <a href={moduleHref(module.slug)}>{module.title}</a>
-                </h2>
-                {module.description && <p>{module.description}</p>}
-                <span>
-                  {module.count} page{module.count === 1 ? "" : "s"}
-                </span>
-              </div>
-            </article>
+    tableOfContents.length > 2 && (
+      <nav class="post-toc" aria-label="Table of contents">
+        <h2>On this page</h2>
+        <ol>
+          {tableOfContents.map((heading) => (
+            <li>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
           ))}
-        </div>
-      </section>
+        </ol>
+      </nav>
     )
   }
 
-  {
-    !nested &&
-      groups.map((group) => (
-        <section class="series-group foundation-theme" aria-label={group.name || topic.title}>
-          {group.showHeading && <h2 class="series-heading">{group.name}</h2>}
-          <div class="foundation-grid">
-            {group.items.map((item) => (
-              <article class="foundation-card">
-                <a
-                  class="foundation-card-media"
-                  href={leafHref(item.slug)}
-                  aria-label={item.title}
-                >
-                  {item.image ? (
-                    <img src={`${base}${item.image.replace(/^\//, "")}`} alt="" loading="lazy" />
-                  ) : (
-                    <span class="foundation-card-fallback" aria-hidden="true">
-                      {item.title.charAt(0)}
-                    </span>
-                  )}
-                </a>
-                <div class="foundation-card-body">
-                  <h2>
-                    <a href={leafHref(item.slug)}>{item.title}</a>
-                  </h2>
-                  {item.description && <p>{item.description}</p>}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      ))
-  }
-
-  {
-    total === 0 && (
-      <p class="empty-state">
-        Reference notes will appear here as they are published from the source
-        repo.
-      </p>
-    )
-  }
-</BaseLayout>
+  <div class="content foundation-content">
+    <Content />
+  </div>
+</FoundationDocLayout>
