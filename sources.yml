@@ -39,6 +39,13 @@ sources:
     paths:
       - docs/**/*.md
 
+  - name: devsecops
+    repo: adi-param/devsecops
+    branch: main
+    localPath: ../devsecops
+    paths:
+      - docs/**/*.md
+
   - name: k8s
     repo: adi-param/K8s
     branch: main
