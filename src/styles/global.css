@@ -1214,10 +1214,15 @@ html[data-theme="dark"] .theme-icon-moon {
   border-radius: 8px;
 }
 
-.post-toc h2 {
+.post-toc summary {
   margin: 0 0 10px;
   font-size: 0.92rem;
   text-transform: uppercase;
+  list-style: none;
+}
+
+.post-toc summary::-webkit-details-marker {
+  display: none;
 }
 
 .post-toc ol {
@@ -1244,12 +1249,20 @@ html[data-theme="dark"] .theme-icon-moon {
   border-radius: 0;
 }
 
-.post.has-toc .post-toc h2 {
+.post.has-toc .post-toc summary {
   margin: 0 0 12px;
   padding-left: 14px;
   font-size: 0.76rem;
   letter-spacing: 0.05em;
   color: var(--subtle);
+}
+
+/* Desktop: the index is an always-expanded rail, not a collapsible control */
+@media (min-width: 1025px) {
+  .post.has-toc .post-toc summary {
+    cursor: default;
+    pointer-events: none;
+  }
 }
 
 .post.has-toc .post-toc ol {
@@ -1293,33 +1306,75 @@ html[data-theme="dark"] .theme-icon-moon {
   box-shadow: -1px 0 10px -2px color-mix(in srgb, var(--accent), transparent 50%);
 }
 
-/* Below the two-column breakpoint, fall back to the boxed index on top */
+/* Below the two-column breakpoint the index becomes a sticky, collapsible
+   dropdown pinned to the top of the viewport, so it stays reachable while
+   reading instead of scrolling away above the article. */
 @media (max-width: 1024px) {
   .post.has-toc {
     display: block;
     max-width: 760px;
   }
   .post-toc-rail {
-    position: static;
+    position: sticky;
+    top: 8px;
+    z-index: 30;
+    margin: 24px 0 8px;
   }
   .post.has-toc .post-toc {
-    margin: 24px 0 8px;
-    padding: 18px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
     background: var(--surface-tint);
-    border-radius: 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.45);
   }
-  .post.has-toc .post-toc h2 {
-    padding-left: 0;
+  .post.has-toc .post-toc summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 0.82rem;
   }
-  .post.has-toc .post-toc ol {
-    padding-left: 20px;
-    list-style: decimal;
+  /* Chevron affordance that flips when the index is open */
+  .post.has-toc .post-toc summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+  .post.has-toc .post-toc[open] summary::after {
+    transform: rotate(-135deg);
+  }
+  .post.has-toc .post-toc:not([open]) > ol {
+    display: none;
+  }
+  .post.has-toc .post-toc[open] > ol {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 2px 12px 12px;
+    max-height: 60vh;
+    overflow-y: auto;
+    list-style: none;
     border-left: 0;
   }
   .post.has-toc .post-toc a {
     margin-left: 0;
-    padding: 0;
+    padding: 8px 10px;
     border-left: 0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  /* Keep jumped-to headings clear of the pinned index bar */
+  .content h2 {
+    scroll-margin-top: 64px;
   }
 }
 

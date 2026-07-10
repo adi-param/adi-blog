@@ -73,10 +73,3 @@ sources:
     paths:
       - cryptography/**/*.md
 
-  - name: threat-modeling
-    repo: adi-param/threat-modeling-playbook
-    branch: main
-    localPath: ../threat-modeling
-    learningTopic: threat-modeling
-    paths:
-      - threat-modeling/**/*.md
