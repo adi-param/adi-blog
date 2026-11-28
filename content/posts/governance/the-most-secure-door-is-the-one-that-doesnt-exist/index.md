@@ -2,6 +2,8 @@
 title: "The Most Secure Door Is the One That Doesn’t Exist"
 description: "Understanding attack surface reduction and why eliminating exposure is often more effective than defending it."
 date: 2026-11-28
+image: assets/attack-surface-hero.webp
+imageAlt: "The same house before and after unnecessary doors are replaced with brickwork."
 tags:
   - cybersecurity
   - attack-surface
