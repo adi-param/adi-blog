@@ -28,7 +28,7 @@ const pathname = Astro.url.pathname;
 // Posts owns /posts and the tag pages; both are "browse the writing" contexts.
 const postsActive =
   pathname.startsWith(`${base}posts`) || pathname.startsWith(`${base}tags`);
-const foundationsActive = pathname.startsWith(`${base}foundations`);
+const guidesActive = pathname.startsWith(`${base}guides`);
 const aboutActive = pathname.startsWith(`${base}about`);
 const imageUrl = new URL(image ?? `${base}site-preview.svg`, site).toString();
 // Emitted only for production builds; the dev server injects its own HMR
@@ -122,7 +122,7 @@ const csp = [
         <div class="site-nav-actions">
           <div class="nav-links">
             <a href={`${base}posts/`} aria-current={postsActive ? "page" : undefined}>Posts</a>
-            <a href={`${base}foundations/`} aria-current={foundationsActive ? "page" : undefined}>Foundations</a>
+            <a href={`${base}guides/`} aria-current={guidesActive ? "page" : undefined}>Guides</a>
             <a href={`${base}about/`} aria-current={aboutActive ? "page" : undefined}>About</a>
             <a href="https://github.com/adi-param" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>

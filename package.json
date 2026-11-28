@@ -4,15 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "sync": "node scripts/sync-posts.mjs",
-    "dev": "npm run sync && astro dev",
-    "build": "npm run sync && astro build",
+    "content": "node scripts/build-content.mjs",
+    "dev": "npm run content && astro dev",
+    "build": "npm run content && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
     "astro": "^5.0.0",
-    "gray-matter": "^4.0.3",
-    "js-yaml": "^4.1.0"
+    "gray-matter": "^4.0.3"
   },
   "devDependencies": {
     "typescript": "^5.7.0"

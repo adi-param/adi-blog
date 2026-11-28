@@ -1,0 +1,68 @@
+---
+import GuideDocLayout from "../../layouts/GuideDocLayout.astro";
+import {
+  buildTopicTree,
+  indexEntryOf,
+  topicEntries,
+  type GuideEntry,
+} from "../../lib/guides";
+
+export async function getStaticPaths() {
+  const entries = Object.values(
+    import.meta.glob("../../generated/guides/*.md", { eager: true })
+  ) as GuideEntry[];
+  const base = import.meta.env.BASE_URL;
+
+  const slugs = [...new Set(entries.map((e) => e.frontmatter.topicSlug))];
+
+  return slugs.map((slug) => {
+    const tree = buildTopicTree(entries, slug, base);
+    const indexEntry = indexEntryOf(topicEntries(entries, slug));
+    return {
+      params: { topic: slug },
+      props: { tree, indexEntry },
+    };
+  });
+}
+
+const { tree, indexEntry } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const { Content, headings = [], frontmatter } = indexEntry;
+const tableOfContents = headings.filter((heading) => heading.depth === 2);
+---
+
+<GuideDocLayout
+  tree={tree}
+  currentKey={tree.indexKey}
+  base={base}
+  title={`${tree.title} | Adi`}
+  description={frontmatter.description}
+>
+  <header class="guide-doc-header">
+    <p class="eyebrow">Guides</p>
+    <h1>{tree.title}</h1>
+    <p class="lead">{frontmatter.description}</p>
+  </header>
+
+  {
+    tableOfContents.length > 2 && (
+      <nav class="post-toc" aria-label="Table of contents">
+        <h2>On this page</h2>
+        <ol>
+          {tableOfContents.map((heading) => (
+            <li>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )
+  }
+
+  <div class="content guide-content">
+    <Content />
+  </div>
+</GuideDocLayout>

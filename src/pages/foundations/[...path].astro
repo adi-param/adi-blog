@@ -1,0 +1,46 @@
+---
+// Guides used to live at /foundations/. Keep every old URL working by serving
+// a tiny redirect page at the old path that points at the matching /guides/ URL.
+import { entryKey, indexEntryOf, topicEntries, type GuideEntry } from "../../lib/guides";
+
+export function getStaticPaths() {
+  const entries = Object.values(
+    import.meta.glob("../../generated/guides/*.md", { eager: true })
+  ) as GuideEntry[];
+
+  const paths = new Set<string>([""]);
+  for (const { frontmatter: fm } of entries) {
+    paths.add(fm.topicSlug);
+    // A topic's first page is served at the topic root, never at its own path.
+    const first = indexEntryOf(topicEntries(entries, fm.topicSlug)).frontmatter;
+    if (entryKey(first) === entryKey(fm)) continue;
+    paths.add(
+      fm.nested && fm.groupSlug
+        ? `${fm.topicSlug}/${fm.groupSlug}/${fm.entrySlug}`
+        : `${fm.topicSlug}/${fm.entrySlug}`
+    );
+  }
+
+  return [...paths].map((path) => ({ params: { path: path || undefined } }));
+}
+
+const { path } = Astro.params;
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const target = `${base}guides/${path ? `${path}/` : ""}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Moved to {target}</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <p>This page has moved to <a href={target}>{target}</a>.</p>
+  </body>
+</html>

@@ -4,6 +4,6 @@ dist/
 .generated/
 src/content/posts/
 src/generated/
-public/post-images/
+public/media/
 .DS_Store
 npm-debug.log*

@@ -1,0 +1,52 @@
+---
+import type { TopicTree } from "../lib/guides";
+
+interface Props {
+  tree: TopicTree;
+  currentKey: string;
+  base: string;
+}
+
+const { tree, currentKey, base } = Astro.props;
+const guidesHref = `${base}guides/`;
+
+const renderItems = (items: TopicTree["sections"][number]["items"]) => items;
+---
+
+<nav class="guide-sidebar" aria-label={`${tree.title} contents`}>
+  <a class="guide-sidebar-home" href={guidesHref}>← Guides</a>
+  <a class="guide-sidebar-title" href={tree.rootHref}>{tree.title}</a>
+
+  {
+    tree.sections.map((section) => {
+      const active = section.items.some((item) => item.key === currentKey);
+      const list = (
+        <ul>
+          {section.items.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={[item.key === currentKey && "is-current"]}
+                aria-current={item.key === currentKey ? "page" : undefined}
+              >
+                {item.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      );
+
+      // Sections with a heading collapse into a disclosure; the one holding the
+      // current page starts open. Untitled sections (a flat topic's only group)
+      // stay as a plain always-visible list.
+      return section.title ? (
+        <details class="guide-sidebar-section" open={active}>
+          <summary class="guide-sidebar-heading">{section.title}</summary>
+          {list}
+        </details>
+      ) : (
+        <div class="guide-sidebar-section">{list}</div>
+      );
+    })
+  }
+</nav>

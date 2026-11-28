@@ -1,0 +1,29 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import GuideSidebar from "../components/GuideSidebar.astro";
+import type { TopicTree } from "../lib/guides";
+
+interface Props {
+  tree: TopicTree;
+  currentKey: string;
+  base: string;
+  title: string;
+  description: string;
+}
+
+const { tree, currentKey, base, title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="guide-doc">
+    <input id="guide-nav" class="guide-nav-input" type="checkbox" hidden />
+    <label class="guide-nav-btn" for="guide-nav">
+      <span aria-hidden="true">☰</span> Contents
+    </label>
+    <label class="guide-nav-overlay" for="guide-nav" aria-hidden="true"></label>
+    <GuideSidebar tree={tree} currentKey={currentKey} base={base} />
+    <div class="guide-doc-main">
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

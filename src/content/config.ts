@@ -5,16 +5,16 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    // Local, site-absolute path (e.g. /post-images/slug.png) after sync
-    // downloads the hero from the source repo.
+    // Site-absolute path (e.g. /media/posts/aws/<slug>/assets/hero.png) after
+    // scripts/build-content.mjs copies the hero out of content/.
     image: z.string().optional(),
-    // Alt text for the hero; sync fills it from the source image's alt.
+    // Alt text for the hero; the build fills it from the leading image's alt.
     imageAlt: z.string().optional(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
-    source: z.string().url(),
-    sourceUrl: z.string().url(),
+    // Top-level folder under content/posts/ (e.g. "aws", "governance").
+    category: z.string().optional(),
   }),
 });
 

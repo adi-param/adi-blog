@@ -1,0 +1,73 @@
+---
+import { guideTopics } from "../data/guideTopics";
+
+interface Props {
+  // Cap the number of topics shown (used on the home page). Omit to show all.
+  limit?: number;
+  // Compact list layout (small thumbnail beside the title), for narrow columns.
+  compact?: boolean;
+}
+const { limit, compact = false } = Astro.props;
+
+const guideEntries = Object.values(
+  import.meta.glob("../generated/guides/*.md", { eager: true })
+);
+const all = [
+  ...guideEntries.reduce<Map<string, { title: string; count: number }>>(
+    (items, entry) => {
+      const current = items.get(entry.frontmatter.topicSlug);
+      items.set(entry.frontmatter.topicSlug, {
+        title: entry.frontmatter.topic,
+        count: (current?.count ?? 0) + 1,
+      });
+      return items;
+    },
+    new Map()
+  ),
+]
+  .map(([slug, topic]) => ({ slug, ...topic, ...guideTopics[slug] }))
+  .sort((a, b) => a.title.localeCompare(b.title));
+
+const topics = typeof limit === "number" ? all.slice(0, limit) : all;
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<div class:list={["guide-grid", compact && "is-compact"]}>
+  {
+    topics.map((topic) => (
+      <article class="guide-card">
+        <a
+          class="guide-card-media"
+          href={`${base}guides/${topic.slug}/`}
+          aria-label={topic.title}
+        >
+          {topic.image ? (
+            <img src={`${base}${topic.image}`} alt="" loading="lazy" />
+          ) : (
+            <span class="guide-card-fallback" aria-hidden="true">
+              {topic.title.charAt(0)}
+            </span>
+          )}
+        </a>
+        <div class="guide-card-body">
+          <h2>
+            <a href={`${base}guides/${topic.slug}/`}>{topic.title}</a>
+          </h2>
+          {topic.tagline && <p>{topic.tagline}</p>}
+          <span>
+            {topic.count} entr{topic.count === 1 ? "y" : "ies"}
+          </span>
+        </div>
+      </article>
+    ))
+  }
+  {
+    topics.length === 0 && (
+      <p class="empty-state">
+        Guide sections will appear here as they are published.
+      </p>
+    )
+  }
+</div>

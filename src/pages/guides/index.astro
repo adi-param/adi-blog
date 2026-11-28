@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GuideTopicGrid from "../../components/GuideTopicGrid.astro";
+---
+
+<BaseLayout
+  title="Guides | Adi"
+  description="Step by step technical guides, organized by topic."
+>
+  <section class="page-header page-header-tight guide-header">
+    <h1>Guides</h1>
+  </section>
+
+  <section class="guide-theme" aria-label="Guide sections">
+    <GuideTopicGrid />
+  </section>
+</BaseLayout>

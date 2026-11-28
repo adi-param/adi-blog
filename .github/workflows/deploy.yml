@@ -36,8 +36,6 @@ jobs:
 
       - name: Build
         run: npm run build
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
 
       # Stamp the built site (not git) with what produced it, so the live build
       # is identifiable: curl https://adiparamkusam.com/build-info.json

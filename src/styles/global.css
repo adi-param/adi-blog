@@ -10,11 +10,11 @@
   --accent: #12a87d;
   --accent-warm: #f97316;
   --accent-violet: #7c3aed;
-  --foundation-accent: #2563eb;
-  --foundation-link: #1d4ed8;
-  --foundation-border: #bfdbfe;
-  --foundation-soft: rgba(219, 234, 254, 0.78);
-  --foundation-tint: rgba(239, 246, 255, 0.82);
+  --guide-accent: #2563eb;
+  --guide-link: #1d4ed8;
+  --guide-border: #bfdbfe;
+  --guide-soft: rgba(219, 234, 254, 0.78);
+  --guide-tint: rgba(239, 246, 255, 0.82);
   --surface: #ffffff;
   --surface-soft: #eaf7f1;
   --surface-tint: rgba(255, 255, 255, 0.76);
@@ -46,11 +46,11 @@ html[data-theme="dark"] {
   --accent: #5ee0b8;
   --accent-warm: #f7a05b;
   --accent-violet: #b59cff;
-  --foundation-accent: #8fc7ff;
-  --foundation-link: #8fc7ff;
-  --foundation-border: #315175;
-  --foundation-soft: rgba(30, 64, 175, 0.38);
-  --foundation-tint: rgba(15, 35, 62, 0.78);
+  --guide-accent: #8fc7ff;
+  --guide-link: #8fc7ff;
+  --guide-border: #315175;
+  --guide-soft: rgba(30, 64, 175, 0.38);
+  --guide-tint: rgba(15, 35, 62, 0.78);
   --surface: #111b2a;
   --surface-soft: #0d1725;
   --surface-tint: rgba(17, 27, 42, 0.82);
@@ -334,7 +334,7 @@ html[data-theme="dark"] .theme-icon-moon {
   border-bottom: 0;
 }
 
-/* Home: wide blog area (multi-column) + narrow Foundations sidebar */
+/* Home: wide blog area (multi-column) + narrow Guides sidebar */
 .home-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 260px;
@@ -371,12 +371,12 @@ html[data-theme="dark"] .theme-icon-moon {
 }
 
 .home-post-grid .post-card:hover,
-.home-side .foundation-card:hover {
+.home-side .guide-card:hover {
   border-color: color-mix(in srgb, var(--accent), transparent 45%);
 }
 
 .home-post-grid .post-card:hover h3 a,
-.home-side .foundation-card:hover h2 a,
+.home-side .guide-card:hover h2 a,
 .home-side-link:hover {
   color: var(--link);
 }
@@ -398,16 +398,16 @@ html[data-theme="dark"] .theme-icon-moon {
 }
 
 /* Home sidebar: full topic tiles stacked in a single column (image on top,
-   text underneath), the same card as the Foundations index, just 1-wide. */
-.foundation-grid.is-compact {
+   text underneath), the same card as the Guides index, just 1-wide. */
+.guide-grid.is-compact {
   grid-template-columns: 1fr;
   gap: 16px;
   padding: 0;
 }
 
 /* Home tiles show image + title only (no tagline or entry count). */
-.is-compact .foundation-card p,
-.is-compact .foundation-card span {
+.is-compact .guide-card p,
+.is-compact .guide-card span {
   display: none;
 }
 
@@ -705,33 +705,33 @@ html[data-theme="dark"] .theme-icon-moon {
   font-size: 1rem;
 }
 
-.foundation-header {
+.guide-header {
   max-width: 820px;
 }
 
-.foundation-header.page-header {
+.guide-header.page-header {
   padding: 30px 0 28px;
 }
 
-.foundation-header h1 {
+.guide-header h1 {
   font-size: clamp(2rem, 4vw, 2.8rem);
 }
 
-.foundation-header,
+.guide-header,
 .series-group,
-.foundation-theme,
-.foundation-doc,
-.foundation-page {
-  --accent: var(--foundation-accent);
-  --link: var(--foundation-link);
-  --border: var(--foundation-border);
-  --surface-soft: var(--foundation-soft);
-  --surface-tint: var(--foundation-tint);
-  --surface-blue: var(--foundation-soft);
-  --table-bg: var(--foundation-tint);
+.guide-theme,
+.guide-doc,
+.guide-page {
+  --accent: var(--guide-accent);
+  --link: var(--guide-link);
+  --border: var(--guide-border);
+  --surface-soft: var(--guide-soft);
+  --surface-tint: var(--guide-tint);
+  --surface-blue: var(--guide-soft);
+  --table-bg: var(--guide-tint);
 }
 
-.foundation-grid {
+.guide-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
@@ -741,19 +741,19 @@ html[data-theme="dark"] .theme-icon-moon {
 /* Placed after the 3-column base rules so these overrides win on small screens */
 @media (max-width: 900px) {
   .post-list,
-  .foundation-grid {
+  .guide-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
   .post-list,
-  .foundation-grid {
+  .guide-grid {
     grid-template-columns: 1fr;
   }
 }
 
-.foundation-card {
+.guide-card {
   display: grid;
   grid-template-rows: auto 1fr;
   align-content: start;
@@ -764,26 +764,26 @@ html[data-theme="dark"] .theme-icon-moon {
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
-.foundation-card:hover {
+.guide-card:hover {
   border-color: var(--link);
   transform: translateY(-2px);
 }
 
-.foundation-card-media {
+.guide-card-media {
   display: block;
   aspect-ratio: 16 / 7;
   background: var(--surface-soft);
   overflow: hidden;
 }
 
-.foundation-card-media img {
+.guide-card-media img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.foundation-card-fallback {
+.guide-card-fallback {
   display: grid;
   place-items: center;
   width: 100%;
@@ -794,34 +794,34 @@ html[data-theme="dark"] .theme-icon-moon {
   font-weight: 800;
 }
 
-.foundation-card-body {
+.guide-card-body {
   display: grid;
   gap: 8px;
   align-content: start;
   padding: 18px 20px 20px;
 }
 
-.foundation-card h2 {
+.guide-card h2 {
   margin: 0;
   font-size: 1.25rem;
   line-height: 1.25;
 }
 
-.foundation-card h2 a {
+.guide-card h2 a {
   color: var(--text);
   text-decoration: none;
 }
 
-.foundation-card h2 a:hover {
+.guide-card h2 a:hover {
   color: var(--link);
 }
 
-.foundation-card p {
+.guide-card p {
   margin: 0;
   color: var(--muted);
 }
 
-.foundation-card ul {
+.guide-card ul {
   display: grid;
   gap: 6px;
   margin: 0;
@@ -829,12 +829,12 @@ html[data-theme="dark"] .theme-icon-moon {
   color: var(--muted);
 }
 
-.foundation-card span {
+.guide-card span {
   color: var(--subtle);
   font-size: 0.9rem;
 }
 
-/* Foundation topic page: numbered learning path */
+/* Guide topic page: numbered learning path */
 .series-group {
   padding: 0 0 40px;
 }
@@ -972,84 +972,84 @@ html[data-theme="dark"] .theme-icon-moon {
 
 .series-group .series-item > a,
 .series-group .path-card {
-  border-color: var(--foundation-border);
+  border-color: var(--guide-border);
 }
 
 .series-group .series-item > a:hover,
 .series-group .path-card:hover {
-  border-color: var(--foundation-accent);
+  border-color: var(--guide-accent);
 }
 
 .series-group .path-item:not(:last-child)::before {
-  background: color-mix(in srgb, var(--foundation-accent), transparent 58%);
+  background: color-mix(in srgb, var(--guide-accent), transparent 58%);
 }
 
 .series-group .path-node {
   /* Opaque fill (tint over page bg) so the spine can't show through the node */
   background-color: var(--bg);
   background-image: linear-gradient(
-    color-mix(in srgb, var(--foundation-accent), transparent 88%),
-    color-mix(in srgb, var(--foundation-accent), transparent 88%)
+    color-mix(in srgb, var(--guide-accent), transparent 88%),
+    color-mix(in srgb, var(--guide-accent), transparent 88%)
   );
-  color: var(--foundation-accent);
+  color: var(--guide-accent);
 }
 
 .series-group .path-item-start .path-node {
-  background: var(--foundation-accent);
+  background: var(--guide-accent);
   color: #ffffff;
 }
 
 .series-group .path-item-start .path-card {
-  border-color: color-mix(in srgb, var(--foundation-accent), transparent 42%);
-  background: var(--foundation-tint);
+  border-color: color-mix(in srgb, var(--guide-accent), transparent 42%);
+  background: var(--guide-tint);
 }
 
 .series-group .path-kicker {
-  color: var(--foundation-accent);
+  color: var(--guide-accent);
 }
 
-.foundation-page {
+.guide-page {
   max-width: 820px;
   margin-inline: auto;
   padding: 44px 0 84px;
 }
 
-.foundation-page .eyebrow,
-.foundation-header .eyebrow,
+.guide-page .eyebrow,
+.guide-header .eyebrow,
 .series-heading,
-.foundation-content h2,
-.foundation-content h3 {
-  color: var(--foundation-accent);
+.guide-content h2,
+.guide-content h3 {
+  color: var(--guide-accent);
 }
 
-.foundation-page .post-toc {
-  background: var(--foundation-tint);
-  border: 1px solid var(--foundation-border);
+.guide-page .post-toc {
+  background: var(--guide-tint);
+  border: 1px solid var(--guide-border);
 }
 
-.foundation-page .post-toc a:hover {
-  color: var(--foundation-link);
+.guide-page .post-toc a:hover {
+  color: var(--guide-link);
 }
 
-.foundation-content > section {
+.guide-content > section {
   padding-bottom: 8px;
   border-bottom: 1px solid color-mix(in srgb, var(--border), transparent 35%);
 }
 
-.foundation-content > section:last-child {
+.guide-content > section:last-child {
   border-bottom: 0;
 }
 
-.foundation-content blockquote {
-  border-left: 4px solid var(--foundation-accent);
-  background: var(--foundation-tint);
+.guide-content blockquote {
+  border-left: 4px solid var(--guide-accent);
+  background: var(--guide-tint);
   border-radius: 0 8px 8px 0;
   padding: 14px 18px;
 }
 
-.foundation-content img {
-  border: 1px solid var(--foundation-border);
-  box-shadow: 0 16px 38px -30px color-mix(in srgb, var(--foundation-accent), transparent 20%);
+.guide-content img {
+  border: 1px solid var(--guide-border);
+  box-shadow: 0 16px 38px -30px color-mix(in srgb, var(--guide-accent), transparent 20%);
 }
 
 .about-grid {
@@ -1608,8 +1608,8 @@ html[data-theme="dark"] .theme-icon-moon {
   }
 }
 
-/* Foundation topic docs layout: persistent left index + content column */
-.foundation-doc {
+/* Guide topic docs layout: persistent left index + content column */
+.guide-doc {
   display: grid;
   grid-template-columns: 250px minmax(0, 1fr);
   gap: 48px;
@@ -1618,12 +1618,12 @@ html[data-theme="dark"] .theme-icon-moon {
   padding: 30px 0 90px;
 }
 
-.foundation-nav-btn,
-.foundation-nav-overlay {
+.guide-nav-btn,
+.guide-nav-overlay {
   display: none;
 }
 
-.foundation-sidebar {
+.guide-sidebar {
   position: sticky;
   top: 24px;
   align-self: start;
@@ -1633,7 +1633,7 @@ html[data-theme="dark"] .theme-icon-moon {
   font-size: 0.95rem;
 }
 
-.foundation-sidebar-home {
+.guide-sidebar-home {
   display: block;
   margin-bottom: 12px;
   font-size: 0.82rem;
@@ -1641,11 +1641,11 @@ html[data-theme="dark"] .theme-icon-moon {
   text-decoration: none;
 }
 
-.foundation-sidebar-home:hover {
+.guide-sidebar-home:hover {
   color: var(--link);
 }
 
-.foundation-sidebar-title {
+.guide-sidebar-title {
   display: block;
   margin: 0 0 20px;
   font-size: 1.1rem;
@@ -1655,11 +1655,11 @@ html[data-theme="dark"] .theme-icon-moon {
   text-decoration: none;
 }
 
-.foundation-sidebar-section {
+.guide-sidebar-section {
   margin-bottom: 12px;
 }
 
-.foundation-sidebar-heading {
+.guide-sidebar-heading {
   margin: 0 0 8px;
   font-size: 0.72rem;
   font-weight: 700;
@@ -1669,11 +1669,11 @@ html[data-theme="dark"] .theme-icon-moon {
 }
 
 /* Section headings are collapsible disclosures (native <details>/<summary>). */
-details.foundation-sidebar-section {
+details.guide-sidebar-section {
   margin-bottom: 4px;
 }
 
-details.foundation-sidebar-section > summary {
+details.guide-sidebar-section > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1686,16 +1686,16 @@ details.foundation-sidebar-section > summary {
   transition: color 0.12s ease;
 }
 
-details.foundation-sidebar-section > summary::-webkit-details-marker {
+details.guide-sidebar-section > summary::-webkit-details-marker {
   display: none;
 }
 
-details.foundation-sidebar-section > summary:hover {
+details.guide-sidebar-section > summary:hover {
   color: var(--text);
 }
 
 /* Chevron that rotates when the section is open. */
-details.foundation-sidebar-section > summary::after {
+details.guide-sidebar-section > summary::after {
   content: "";
   flex: 0 0 auto;
   width: 7px;
@@ -1707,11 +1707,11 @@ details.foundation-sidebar-section > summary::after {
   opacity: 0.7;
 }
 
-details.foundation-sidebar-section[open] > summary::after {
+details.guide-sidebar-section[open] > summary::after {
   transform: rotate(45deg);
 }
 
-.foundation-sidebar ul {
+.guide-sidebar ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1720,7 +1720,7 @@ details.foundation-sidebar-section[open] > summary::after {
   border-left: 1px solid var(--border);
 }
 
-.foundation-sidebar li a {
+.guide-sidebar li a {
   display: block;
   padding: 6px 14px;
   margin-left: -1px;
@@ -1732,60 +1732,60 @@ details.foundation-sidebar-section[open] > summary::after {
   transition: color 0.12s ease, background 0.12s ease;
 }
 
-.foundation-sidebar li a:hover {
+.guide-sidebar li a:hover {
   color: var(--link);
   background: var(--surface-soft);
 }
 
-.foundation-sidebar li a.is-current {
+.guide-sidebar li a.is-current {
   color: var(--link);
   border-left-color: var(--link);
   background: var(--surface-soft);
   font-weight: 600;
 }
 
-.foundation-doc-main {
+.guide-doc-main {
   min-width: 0;
 }
 
-.foundation-doc-header {
+.guide-doc-header {
   padding-bottom: 8px;
 }
 
-.foundation-doc-header .eyebrow {
-  color: var(--foundation-link);
+.guide-doc-header .eyebrow {
+  color: var(--guide-link);
   font-weight: 700;
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
-.foundation-doc-header h1 {
+.guide-doc-header h1 {
   margin: 8px 0 0;
   font-size: clamp(1.9rem, 3.6vw, 2.6rem);
   line-height: 1.15;
 }
 
-.foundation-doc-header .lead {
+.guide-doc-header .lead {
   margin: 14px 0 0;
   max-width: 640px;
   color: var(--muted);
   font-size: 1.08rem;
 }
 
-.foundation-doc .foundation-content {
+.guide-doc .guide-content {
   padding-top: 24px;
 }
 
 @media (max-width: 900px) {
-  .foundation-doc {
+  .guide-doc {
     grid-template-columns: 1fr;
     gap: 0;
     padding-top: 20px;
   }
 
   /* Floating toggle stays reachable no matter how far the reader scrolls */
-  .foundation-nav-btn {
+  .guide-nav-btn {
     position: fixed;
     left: 16px;
     bottom: 20px;
@@ -1805,7 +1805,7 @@ details.foundation-sidebar-section[open] > summary::after {
   }
 
   /* Index becomes a left drawer that slides over the content */
-  .foundation-sidebar {
+  .guide-sidebar {
     position: fixed;
     top: 0;
     left: 0;
@@ -1821,13 +1821,13 @@ details.foundation-sidebar-section[open] > summary::after {
     transition: transform 0.2s ease;
   }
 
-  .foundation-nav-input:checked ~ .foundation-sidebar {
+  .guide-nav-input:checked ~ .guide-sidebar {
     transform: translateX(0);
     box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
   }
 
   /* Dimmed backdrop; tapping it closes the drawer */
-  .foundation-nav-overlay {
+  .guide-nav-overlay {
     display: block;
     position: fixed;
     inset: 0;
@@ -1838,12 +1838,12 @@ details.foundation-sidebar-section[open] > summary::after {
     transition: opacity 0.2s ease;
   }
 
-  .foundation-nav-input:checked ~ .foundation-nav-overlay {
+  .guide-nav-input:checked ~ .guide-nav-overlay {
     opacity: 1;
     pointer-events: auto;
   }
 
-  body:has(.foundation-nav-input:checked) {
+  body:has(.guide-nav-input:checked) {
     overflow: hidden;
   }
 }
