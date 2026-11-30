@@ -22,14 +22,15 @@ const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 const site = Astro.site ?? new URL("https://adi-param.github.io");
-const canonicalUrl = new URL(Astro.url.pathname, site).toString();
+const canonicalPath = Astro.url.pathname === `${base}about/` ? base : Astro.url.pathname;
+const canonicalUrl = new URL(canonicalPath, site).toString();
 const year = new Date().getFullYear();
 const pathname = Astro.url.pathname;
 // Posts owns /posts and the tag pages; both are "browse the writing" contexts.
 const postsActive =
   pathname.startsWith(`${base}posts`) || pathname.startsWith(`${base}tags`);
 const guidesActive = pathname.startsWith(`${base}guides`);
-const aboutActive = pathname.startsWith(`${base}about`);
+const aboutActive = pathname === base || pathname === `${base}about/`;
 const imageUrl = new URL(image ?? `${base}site-preview.svg`, site).toString();
 // Emitted only for production builds; the dev server injects its own HMR
 // scripts that a strict policy would block. The theme toggle uses small inline
@@ -123,7 +124,7 @@ const csp = [
           <div class="nav-links">
             <a href={`${base}posts/`} aria-current={postsActive ? "page" : undefined}>Posts</a>
             <a href={`${base}guides/`} aria-current={guidesActive ? "page" : undefined}>Guides</a>
-            <a href={`${base}about/`} aria-current={aboutActive ? "page" : undefined}>About</a>
+            <a href={base} aria-current={aboutActive ? "page" : undefined}>About</a>
             <a href="https://github.com/adi-param" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
           <button
