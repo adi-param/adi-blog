@@ -2,6 +2,8 @@
 title: "Senior DevOps Engineer at Contour"
 description: "Making cloud infrastructure repeatable and production easier to understand."
 date: 2026-11-30
+image: /images/career/covers/contour.webp
+imageAlt: "Contour logo"
 tags:
   - career-journey
   - devops

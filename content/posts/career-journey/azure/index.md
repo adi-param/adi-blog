@@ -2,6 +2,8 @@
 title: "My Azure Solutions Architect Expert journey"
 description: "A placeholder for my certification write-up."
 date: 2026-11-30
+image: /images/career/covers/azure.webp
+imageAlt: "Azure Solutions Architect Expert badge"
 tags:
   - career-journey
   - certifications

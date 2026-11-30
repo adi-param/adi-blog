@@ -2,6 +2,8 @@
 title: "My CKS journey"
 description: "A placeholder for my certification write-up."
 date: 2026-11-30
+image: /images/career/covers/cks.webp
+imageAlt: "Certified Kubernetes Security Specialist badge"
 tags:
   - career-journey
   - certifications

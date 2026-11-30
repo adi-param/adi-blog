@@ -2,6 +2,8 @@
 title: "Software Engineer, DevOps at Accenture"
 description: "Getting started in DevOps by improving builds and deployments."
 date: 2026-11-30
+image: /images/career/covers/accenture.webp
+imageAlt: "Accenture logo"
 tags:
   - career-journey
   - devops

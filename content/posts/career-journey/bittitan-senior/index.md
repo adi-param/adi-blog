@@ -2,6 +2,8 @@
 title: "Senior DevOps Engineer at BitTitan"
 description: "Moving into a senior role and looking at release and incident patterns."
 date: 2026-11-30
+image: /images/career/covers/bittitan.webp
+imageAlt: "BitTitan logo"
 tags:
   - career-journey
   - devops

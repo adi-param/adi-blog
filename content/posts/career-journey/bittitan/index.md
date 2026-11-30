@@ -2,6 +2,8 @@
 title: "DevOps Engineer II at BitTitan"
 description: "Working across AWS and Azure on deployments and production reliability."
 date: 2026-11-30
+image: /images/career/covers/bittitan.webp
+imageAlt: "BitTitan logo"
 tags:
   - career-journey
   - devops

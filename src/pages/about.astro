@@ -93,9 +93,9 @@ import { careerTimeline } from "../data/careerTimeline";
             </header>
             <p>{story}</p>
             {credentialUrl && (
-              <a href={credentialUrl} aria-label={`Verify credential: ${title}`}>Verify credential</a>
+              <a href={credentialUrl} target="_blank" rel="noopener noreferrer" aria-label={`Verify credential: ${title}`}>Verify credential</a>
             )}
-            {post && <a href={post.href}>{post.title}</a>}
+            {post && <a href={post.href} target="_blank" rel="noopener noreferrer">{post.title}</a>}
           </article>
         </li>
       ))}

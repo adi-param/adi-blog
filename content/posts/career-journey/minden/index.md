@@ -2,6 +2,8 @@
 title: "Senior DevSecOps Engineer at minden.ai"
 description: "Making security part of delivery and day-to-day operations."
 date: 2026-11-30
+image: /images/career/covers/minden.webp
+imageAlt: "minden.ai logo"
 tags:
   - career-journey
   - devops

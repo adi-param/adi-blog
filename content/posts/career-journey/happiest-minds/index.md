@@ -2,6 +2,8 @@
 title: "Senior Software Engineer, DevOps at Happiest Minds"
 description: "Helping products go live and improving cloud operations."
 date: 2026-11-30
+image: /images/career/covers/happiest-minds.webp
+imageAlt: "Happiest Minds logo"
 tags:
   - career-journey
   - devops
