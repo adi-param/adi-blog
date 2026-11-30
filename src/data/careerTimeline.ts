@@ -6,11 +6,22 @@ type CareerMilestone = {
   title: string;
   story: string;
   logo: string;
+  credentialUrl?: string;
   post?: { href: string; title: string };
 };
 
 // Keep dated milestones newest first. Add a post link when the article is published.
 export const careerTimeline: CareerMilestone[] = [
+  {
+    id: "iso-27001-lead-auditor",
+    date: "2026-11-29",
+    label: "29 Nov 2026",
+    kind: "Certification",
+    title: "ISO 27001 Lead Auditor (I27001LA)",
+    story: "Earned the ISO 27001 Lead Auditor credential from CertiProf.",
+    logo: "/images/career/certiprof.webp",
+    credentialUrl: "https://my.certiprof.com/certification/eyJpIjoiMTEzODc4MTI5IiwibiI6IkFkaXRoeWEgS2FseWFuIEFyY2hha2FtIFBhcmFta3VzYW0ifQ.yKaMiKG4oeRbTGGBXCvwp1",
+  },
   {
     id: "sicw",
     date: "2026-10-13",
@@ -28,6 +39,7 @@ export const careerTimeline: CareerMilestone[] = [
     title: "Earning the CISSP",
     story: "After years in DevOps, studying for the CISSP gave me a chance to look at incident response and security audits through the lens of business risk.",
     logo: "/images/career/cissp.webp",
+    credentialUrl: "https://www.credly.com/badges/476c571e-f011-4772-9669-ad78be597aff/public_url",
   },
   {
     id: "cks",
@@ -37,6 +49,7 @@ export const careerTimeline: CareerMilestone[] = [
     title: "Certified Kubernetes Security Specialist",
     story: "I followed the CKA with a closer look at securing the clusters I already knew how to run.",
     logo: "/images/career/cks.webp",
+    credentialUrl: "https://www.credly.com/badges/89c0d459-f443-474b-8e81-cf6f07378595/linked_in_profile",
   },
   {
     id: "cka",
@@ -46,6 +59,7 @@ export const careerTimeline: CareerMilestone[] = [
     title: "Certified Kubernetes Administrator",
     story: "I’d worked with Kubernetes in production. The CKA was a chance to build a more systematic understanding of cluster administration.",
     logo: "/images/career/cka.webp",
+    credentialUrl: "https://www.credly.com/badges/f4d0366f-4a8b-4d4d-8a8f-149794d5859a/linked_in_profile",
   },
   {
     id: "minden",
@@ -82,6 +96,7 @@ export const careerTimeline: CareerMilestone[] = [
     title: "Azure Solutions Architect Expert",
     story: "I earned this certification while working with Azure at BitTitan, where I helped provision environments and move applications onto managed services.",
     logo: "/images/career/azure.webp",
+    credentialUrl: "https://learn.microsoft.com/en-us/users/adithyakalyanarchakamparamkusam-8560/credentials/b41aa726b6c5cf5e?ref=https%3A%2F%2Fwww.linkedin.com%2F",
   },
   {
     id: "bittitan",

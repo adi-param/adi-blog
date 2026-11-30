@@ -77,10 +77,13 @@ import { careerTimeline } from "../data/careerTimeline";
   <section class="career-timeline" aria-labelledby="career-heading">
     <h2 id="career-heading">My career journey</h2>
     <ol class="milestones" role="list">
-      {careerTimeline.map(({ id, date, label, kind, title, story, logo, post }) => (
-        <li class="milestone">
-          {date ? <time datetime={date}>{label}</time> : <span class="pending">{label}</span>}
-          <article id={`career-${id}`} class:list={["milestone-card", kind.toLowerCase()]}>
+      {careerTimeline.map(({ id, date, label, kind, title, story, logo, credentialUrl, post }) => (
+        <li class:list={["milestone", kind.toLowerCase()]}>
+          <div class="milestone-date">
+            <span class="milestone-marker" aria-hidden="true"></span>
+            {date ? <time datetime={date}>{label}</time> : <span>{label}</span>}
+          </div>
+          <article id={`career-${id}`} class="milestone-card">
             <header class="milestone-header">
               <img class="brand" src={logo} alt="" width="168" height="80" loading="lazy" decoding="async" />
               <div class="milestone-heading">
@@ -89,6 +92,9 @@ import { careerTimeline } from "../data/careerTimeline";
               </div>
             </header>
             <p>{story}</p>
+            {credentialUrl && (
+              <a href={credentialUrl} aria-label={`Verify credential: ${title}`}>Verify credential</a>
+            )}
             {post && <a href={post.href}>{post.title}</a>}
           </article>
         </li>
@@ -117,46 +123,66 @@ import { careerTimeline } from "../data/careerTimeline";
 }
 .milestones > li { padding-block-end: 1rem; align-items: start;  }
 .milestones > li:last-child { padding-block-end: 0; }
-.career-timeline time, .career-timeline .pending {
+.milestone.role { --marker-color: light-dark(#1858a5, #8fc7ff); }
+.milestone.certification { --marker-color: light-dark(#087052, #5ee0b8); }
+.milestone.event { --marker-color: light-dark(#6741a5, #c5afff); }
+
+.milestone-date {
   grid-area: 1 / 2;
-  justify-self: center;
-  position: relative;
-  margin-block-start: .95rem;
-  padding: .3rem .55rem;
-  border: 1px solid var(--line);
-  border-radius: 2rem;
-  background: var(--paper);
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: .4rem;
+  padding-block-start: 1.35rem;
+  text-align: center;
   color: var(--muted);
   font: .875rem/1.35 ui-monospace, monospace;
-  box-sizing: border-box;
-  max-inline-size: 100%;
-  text-align: center;
 }
-.milestone-card { position: relative; grid-row: 1; }
-.milestones > li:nth-child(odd) > article { grid-column: 1; }
-.milestones > li:nth-child(even) > article { grid-column: 3; }
-.milestone-card::before {
-  content: ""; position: absolute; width: 1.1rem; height: 1px;
-  top: 1.85rem; background: var(--line);
-}
-.milestones > li:nth-child(odd) > article::before { left: 100%; }
-.milestones > li:nth-child(even) > article::before { right: 100%; }
-.milestone-card {
-  background: color-mix(in srgb, var(--category-color) 8%, var(--surface));
+.milestone-date > :last-child {
+  background: var(--paper);
   border: 1px solid var(--line);
-  border-block-start: 3px solid var(--category-color);
+  border-radius: .5rem;
+  padding: .2rem .35rem;
+  max-inline-size: calc(100% - .5rem);
+}
+.milestone-marker {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 2px solid var(--marker-color);
+  border-radius: .2rem;
+  background: var(--marker-color);
+}
+.certification .milestone-marker {
+  border-width: 3px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.event .milestone-marker { transform: rotate(45deg) scale(.85); }
+
+.milestone-card {
+  position: relative;
+  grid-row: 1;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 1rem;
   padding: clamp(1rem, 3vw, 1.7rem);
 }
-.milestone-card.role { --category-color: light-dark(#1858a5, #8fc7ff); }
-.milestone-card.certification { --category-color: light-dark(#087052, #5ee0b8); }
-.milestone-card.event { --category-color: light-dark(#6741a5, #c5afff); }
-.career-timeline .kind {
-  display: inline-block;
-  padding: .2rem .55rem;
-  border-radius: 1rem;
-  background: color-mix(in srgb, var(--category-color) 14%, var(--surface));
-  color: var(--category-color);
+.milestones > li:nth-child(odd) > article { grid-column: 1; }
+.milestones > li:nth-child(even) > article { grid-column: 3; }
+.milestone-card::before {
+  content: "";
+  position: absolute;
+  inline-size: 3.875rem;
+  block-size: 1px;
+  inset-block-start: calc(1.85rem - 1px);
+  background: var(--line);
+}
+.milestones > li:nth-child(odd) > article::before { left: 100%; }
+.milestones > li:nth-child(even) > article::before { right: 100%; }
+.milestone-card .kind {
+  color: var(--marker-color);
   font-size: .85rem;
   font-weight: 650;
 }
@@ -164,10 +190,19 @@ import { careerTimeline } from "../data/careerTimeline";
 .career-timeline p { margin:0; color:var(--muted); max-width:62ch; }
 .career-timeline a { color:var(--link); font-weight:650; text-decoration:underline; text-underline-offset:.2em; }
 @media (max-width: 600px) {
-  .milestones::before { left: 0; inset-block-start: .8rem; }
+  .milestones::before { left: .5rem; inset-block-start: .8rem; }
   .milestones > li { display: block; padding-inline-start: 1rem; }
   .milestone-card::before { display: none; }
-  .career-timeline time, .career-timeline .pending { display: inline-block; margin: 0 0 .45rem; }
+  .milestone-date {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: 0;
+    margin: 0 0 .5rem -1rem;
+    text-align: start;
+  }
+  .milestone-marker { flex: 0 0 1rem; }
 }
 
 
@@ -185,26 +220,9 @@ import { careerTimeline } from "../data/careerTimeline";
   display: grid;
   gap: .8rem;
 }
-.certification .milestone-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-block-end: .65rem;
-}
-.certification .milestone-heading {
-  flex: 1 1 10rem;
-  min-inline-size: 0;
-}
 .certification .brand {
-  inline-size: min(100%, 5.5rem);
-  block-size: 5.5rem;
-  padding: .4rem;
-  border-radius: 50%;
+  inline-size: min(100%, 5rem);
+  padding: .35rem;
 }
-.event .brand {
-  inline-size: 100%;
-  block-size: 6rem;
-  padding: .9rem 1.2rem;
-}
-.milestone-card a { display: inline-block; margin-block-start: .85rem; }
+.milestone-card a { display: table; margin-block-start: .85rem; }
 </style>
