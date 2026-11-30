@@ -1,0 +1,121 @@
+type CareerMilestone = {
+  id: string;
+  date?: string;
+  label: string;
+  kind: "Role" | "Certification" | "Event";
+  title: string;
+  story: string;
+  logo: string;
+  post?: { href: string; title: string };
+};
+
+// Keep dated milestones newest first. Add a post link when the article is published.
+export const careerTimeline: CareerMilestone[] = [
+  {
+    id: "sicw",
+    label: "Date TBD",
+    kind: "Event",
+    title: "Singapore International Cyber Week (SICW)",
+    story: "Singapore’s annual cybersecurity event.",
+    logo: "/images/career/sicw.webp",
+  },
+  {
+    id: "cissp",
+    date: "2025-09",
+    label: "Sep 2025",
+    kind: "Certification",
+    title: "Earning the CISSP",
+    story: "After years in DevOps, studying for the CISSP gave me a chance to look at incident response and security audits through the lens of business risk.",
+    logo: "/images/career/cissp.webp",
+  },
+  {
+    id: "cks",
+    date: "2024-12",
+    label: "Dec 2024",
+    kind: "Certification",
+    title: "Certified Kubernetes Security Specialist",
+    story: "I followed the CKA with a closer look at securing the clusters I already knew how to run.",
+    logo: "/images/career/cks.webp",
+  },
+  {
+    id: "cka",
+    date: "2023-11",
+    label: "Nov 2023",
+    kind: "Certification",
+    title: "Certified Kubernetes Administrator",
+    story: "I’d worked with Kubernetes in production. The CKA was a chance to build a more systematic understanding of cluster administration.",
+    logo: "/images/career/cka.webp",
+  },
+  {
+    id: "minden",
+    date: "2023-07",
+    label: "Jul 2023",
+    kind: "Role",
+    title: "Senior DevSecOps Engineer at minden.ai",
+    story: "My work spans cloud infrastructure, software delivery, and security operations.",
+    logo: "/images/career/minden.webp",
+  },
+  {
+    id: "contour",
+    date: "2022-01",
+    label: "Jan 2022",
+    kind: "Role",
+    title: "Senior DevOps Engineer at Contour",
+    story: "I worked on cloud infrastructure, production monitoring, and infrastructure as code.",
+    logo: "/images/career/contour.webp",
+  },
+  {
+    id: "bittitan-senior",
+    date: "2021-06",
+    label: "Jun 2021",
+    kind: "Role",
+    title: "Senior DevOps Engineer at BitTitan",
+    story: "I moved into a senior role after more than two years as a DevOps Engineer II, continuing my work on release reliability and production operations.",
+    logo: "/images/career/bittitan.webp",
+  },
+  {
+    id: "azure",
+    date: "2021-01",
+    label: "Jan 2021",
+    kind: "Certification",
+    title: "Azure Solutions Architect Expert",
+    story: "I earned this certification while working with Azure at BitTitan, where I helped provision environments and move applications onto managed services.",
+    logo: "/images/career/azure.webp",
+  },
+  {
+    id: "bittitan",
+    date: "2019-02",
+    label: "Feb 2019",
+    kind: "Role",
+    title: "DevOps Engineer II at BitTitan",
+    story: "I joined BitTitan in Singapore and worked on cloud infrastructure, deployments, and production reliability.",
+    logo: "/images/career/bittitan.webp",
+  },
+  {
+    id: "aws",
+    date: "2018-11",
+    label: "Nov 2018",
+    kind: "Certification",
+    title: "AWS Certified Developer – Associate",
+    story: "I earned my first AWS certification while using AWS for cloud operations and software delivery at Happiest Minds.",
+    logo: "/images/career/aws.webp",
+  },
+  {
+    id: "happiest-minds",
+    date: "2017-10",
+    label: "Oct 2017",
+    kind: "Role",
+    title: "Senior Software Engineer, DevOps at Happiest Minds",
+    story: "I built delivery pipelines and worked on cloud operations and monitoring.",
+    logo: "/images/career/happiest-minds.webp",
+  },
+  {
+    id: "accenture",
+    date: "2013-08",
+    label: "Aug 2013",
+    kind: "Role",
+    title: "Software Engineer, DevOps at Accenture",
+    story: "I started my DevOps career in Hyderabad, working on build and deployment automation.",
+    logo: "/images/career/accenture.svg",
+  },
+];

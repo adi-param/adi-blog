@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import profile from "../assets/profile.jpg";
+import { careerTimeline } from "../data/careerTimeline";
 ---
 
 <BaseLayout
@@ -72,4 +73,99 @@ import profile from "../assets/profile.jpg";
       <a href="https://github.com/adi-param" target="_blank" rel="noopener noreferrer">GitHub</a>
     </aside>
   </section>
+
+  <section class="career-timeline" aria-labelledby="career-heading">
+    <h2 id="career-heading">My career journey</h2>
+    <ol class="milestones" role="list">
+      {careerTimeline.map(({ id, date, label, kind, title, story, logo, post }) => (
+        <li class="milestone">
+          {date ? <time datetime={date}>{label}</time> : <span class="pending">{label}</span>}
+          <article id={`career-${id}`} class:list={["milestone-card", kind.toLowerCase()]}>
+            <img class="brand" src={logo} alt="" width="168" height="80" loading="lazy" decoding="async" />
+            <span class="kind">{kind}</span>
+            <h3>{title}</h3>
+            <p>{story}</p>
+            {post && <a href={post.href}>{post.title}</a>}
+          </article>
+        </li>
+      ))}
+    </ol>
+  </section>
 </BaseLayout>
+
+<style>
+.career-timeline {
+  --paper: var(--bg);
+  --line: var(--border);
+  --tint: color-mix(in srgb, var(--accent) 9%, var(--bg));
+  margin-block-start: clamp(2.5rem, 6vw, 4.5rem);
+  padding-block-start: 2rem;
+  border-block-start: 1px solid var(--border);
+}
+.career-timeline h2 { font-size:clamp(1.85rem,5vw,2.65rem); line-height:1.1; letter-spacing:-.045em; margin:0 0 1.6rem; }
+.milestones > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7.75rem minmax(0, 1fr);
+}
+.milestones { list-style: none; margin: 0; padding: 0; position: relative; }
+.milestones::before {
+  content: ""; position: absolute; inset-block: 1.8rem 0;
+  left: 50%; width: 1px; background: var(--line);
+}
+.milestones > li { padding-block-end: 1rem; align-items: start;  }
+.milestones > li:last-child { padding-block-end: 0; }
+.career-timeline time, .career-timeline .pending {
+  grid-area: 1 / 2;
+  justify-self: center;
+  position: relative;
+  margin-block-start: .95rem;
+  padding: .3rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: var(--paper);
+  color: var(--muted);
+  font: .875rem/1.35 ui-monospace, monospace;
+  white-space: nowrap;
+}
+.milestone-card { position: relative; grid-row: 1; }
+.milestones > li:nth-child(odd) > article { grid-column: 1; }
+.milestones > li:nth-child(even) > article { grid-column: 3; }
+.milestone-card::before {
+  content: ""; position: absolute; width: 1.1rem; height: 1px;
+  top: 1.85rem; background: var(--line);
+}
+.milestones > li:nth-child(odd) > article::before { left: 100%; }
+.milestones > li:nth-child(even) > article::before { right: 100%; }
+.milestone-card { background:var(--surface); border:1px solid var(--line); border-radius:1rem; padding:clamp(1rem,3vw,1.7rem); }
+.milestone-card.certification { background:var(--tint); }
+.milestone-card.event { border-style: dashed; }
+.career-timeline .kind { font-size:.85rem; font-weight:650; color:var(--link); }
+.career-timeline h3 { margin:.38rem 0 .5rem; font-size:clamp(1.25rem,3vw,1.65rem); line-height:1.15; letter-spacing:-.035em; }
+.career-timeline p { margin:0; color:var(--muted); max-width:62ch; }
+.career-timeline a { color:var(--link); font-weight:650; text-decoration:underline; text-underline-offset:.2em; }
+@media (max-width: 600px) {
+  .milestones::before { left: 0; inset-block-start: .8rem; }
+  .milestones > li { display: block; padding-inline-start: 1rem; }
+  .milestone-card::before { display: none; }
+  .career-timeline time, .career-timeline .pending { display: inline-block; margin: 0 0 .45rem; }
+}
+
+
+.milestone-card .brand {
+  display: block;
+  box-sizing: border-box;
+  inline-size: min(100%, 10.5rem);
+  block-size: 5rem;
+  object-fit: contain;
+  padding: .65rem .85rem;
+  margin-block-end: 1rem;
+  border-radius: .65rem;
+  background: #fff;
+}
+.certification .brand {
+  inline-size: min(100%, 6.75rem);
+  block-size: 6.75rem;
+  padding: .45rem;
+}
+.milestone-card a { display: inline-block; margin-block-start: .85rem; }
+</style>
