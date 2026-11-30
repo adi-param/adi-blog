@@ -13,7 +13,8 @@ type CareerMilestone = {
 export const careerTimeline: CareerMilestone[] = [
   {
     id: "sicw",
-    label: "Date TBD",
+    date: "2026-10-13",
+    label: "13–15 Oct 2026",
     kind: "Event",
     title: "Singapore International Cyber Week (SICW)",
     story: "Singapore’s annual cybersecurity event.",

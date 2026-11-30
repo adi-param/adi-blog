@@ -81,9 +81,13 @@ import { careerTimeline } from "../data/careerTimeline";
         <li class="milestone">
           {date ? <time datetime={date}>{label}</time> : <span class="pending">{label}</span>}
           <article id={`career-${id}`} class:list={["milestone-card", kind.toLowerCase()]}>
-            <img class="brand" src={logo} alt="" width="168" height="80" loading="lazy" decoding="async" />
-            <span class="kind">{kind}</span>
-            <h3>{title}</h3>
+            <header class="milestone-header">
+              <img class="brand" src={logo} alt="" width="168" height="80" loading="lazy" decoding="async" />
+              <div class="milestone-heading">
+                <span class="kind">{kind === "Event" ? "Community event" : kind === "Role" ? "Job role" : kind}</span>
+                <h3>{title}</h3>
+              </div>
+            </header>
             <p>{story}</p>
             {post && <a href={post.href}>{post.title}</a>}
           </article>
@@ -97,7 +101,6 @@ import { careerTimeline } from "../data/careerTimeline";
 .career-timeline {
   --paper: var(--bg);
   --line: var(--border);
-  --tint: color-mix(in srgb, var(--accent) 9%, var(--bg));
   margin-block-start: clamp(2.5rem, 6vw, 4.5rem);
   padding-block-start: 2rem;
   border-block-start: 1px solid var(--border);
@@ -125,7 +128,9 @@ import { careerTimeline } from "../data/careerTimeline";
   background: var(--paper);
   color: var(--muted);
   font: .875rem/1.35 ui-monospace, monospace;
-  white-space: nowrap;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  text-align: center;
 }
 .milestone-card { position: relative; grid-row: 1; }
 .milestones > li:nth-child(odd) > article { grid-column: 1; }
@@ -136,10 +141,25 @@ import { careerTimeline } from "../data/careerTimeline";
 }
 .milestones > li:nth-child(odd) > article::before { left: 100%; }
 .milestones > li:nth-child(even) > article::before { right: 100%; }
-.milestone-card { background:var(--surface); border:1px solid var(--line); border-radius:1rem; padding:clamp(1rem,3vw,1.7rem); }
-.milestone-card.certification { background:var(--tint); }
-.milestone-card.event { border-style: dashed; }
-.career-timeline .kind { font-size:.85rem; font-weight:650; color:var(--link); }
+.milestone-card {
+  background: color-mix(in srgb, var(--category-color) 8%, var(--surface));
+  border: 1px solid var(--line);
+  border-block-start: 3px solid var(--category-color);
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 1.7rem);
+}
+.milestone-card.role { --category-color: light-dark(#1858a5, #8fc7ff); }
+.milestone-card.certification { --category-color: light-dark(#087052, #5ee0b8); }
+.milestone-card.event { --category-color: light-dark(#6741a5, #c5afff); }
+.career-timeline .kind {
+  display: inline-block;
+  padding: .2rem .55rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--category-color) 14%, var(--surface));
+  color: var(--category-color);
+  font-size: .85rem;
+  font-weight: 650;
+}
 .career-timeline h3 { margin:.38rem 0 .5rem; font-size:clamp(1.25rem,3vw,1.65rem); line-height:1.15; letter-spacing:-.035em; }
 .career-timeline p { margin:0; color:var(--muted); max-width:62ch; }
 .career-timeline a { color:var(--link); font-weight:650; text-decoration:underline; text-underline-offset:.2em; }
@@ -158,14 +178,33 @@ import { careerTimeline } from "../data/careerTimeline";
   block-size: 5rem;
   object-fit: contain;
   padding: .65rem .85rem;
-  margin-block-end: 1rem;
   border-radius: .65rem;
   background: #fff;
 }
+.milestone-header {
+  display: grid;
+  gap: .8rem;
+}
+.certification .milestone-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block-end: .65rem;
+}
+.certification .milestone-heading {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+}
 .certification .brand {
-  inline-size: min(100%, 6.75rem);
-  block-size: 6.75rem;
-  padding: .45rem;
+  inline-size: min(100%, 5.5rem);
+  block-size: 5.5rem;
+  padding: .4rem;
+  border-radius: 50%;
+}
+.event .brand {
+  inline-size: 100%;
+  block-size: 6rem;
+  padding: .9rem 1.2rem;
 }
 .milestone-card a { display: inline-block; margin-block-start: .85rem; }
 </style>
