@@ -1,11 +1,9 @@
 ---
-import { getCollection } from "astro:content";
+import { getListedPosts } from "../../lib/posts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PostList from "../../components/PostList.astro";
 
-const posts = (await getCollection("posts")).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+const posts = await getListedPosts();
 const tags = [
   ...posts.reduce<Map<string, number>>((counts, post) => {
     post.data.tags.forEach((tag) => counts.set(tag, (counts.get(tag) ?? 0) + 1));
