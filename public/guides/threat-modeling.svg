@@ -1,102 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="525" viewBox="0 0 1200 525" role="img" aria-label="Threat Modeling">
   <defs>
-    <linearGradient id="thm-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#180a28"/>
-      <stop offset="0.55" stop-color="#2a0f33"/>
-      <stop offset="1" stop-color="#3a0f24"/>
-    </linearGradient>
-    <radialGradient id="thm-spot" cx="0.66" cy="0.35" r="0.7">
-      <stop offset="0" stop-color="#f43f5e" stop-opacity="0.3"/>
-      <stop offset="1" stop-color="#f43f5e" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="thm-shield" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#155e63" stop-opacity="0.7"/>
-      <stop offset="1" stop-color="#0a2b33" stop-opacity="0.9"/>
-    </linearGradient>
-    <filter id="thm-glow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="6" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="thm-glow-soft" x="-100%" y="-100%" width="300%" height="300%">
-      <feGaussianBlur stdDeviation="14" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <linearGradient id="thm-vignette" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0.6" stop-color="#060b18" stop-opacity="0"/>
-      <stop offset="1" stop-color="#060b18" stop-opacity="0.5"/>
-    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#fbe0c8" stroke-width="1.5"/>
+    </pattern>
   </defs>
+  <rect width="1200" height="525" fill="#fff1e4"/>
+  <rect width="1200" height="525" fill="url(#grid)"/>
+  <g fill="none" stroke="#172033" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M360 262 L515 262" stroke="#172033"/>
+    <path d="M501.0 269.7 L515 262 L501.0 254.3" stroke="#172033"/>
+    <path d="M690 262 L840 262" stroke="#172033"/>
+    <path d="M826.0 269.7 L840 262 L826.0 254.3" stroke="#172033"/>
+    <path d="M440 90 C410 180 470 330 440 440" stroke="#f97316" stroke-width="6" stroke-dasharray="4 18"/>
+    <rect x="210" y="222" width="160" height="100" rx="12" fill="#f9d6b6" stroke="none"/>
+    <rect x="200" y="212" width="160" height="100" rx="12" fill="#ffffff"/>
+    <circle cx="280" cy="246" r="16" fill="#ffe4cc"/>
+    <path d="M250 296 C250 272 310 272 310 296"/>
+    <circle cx="610" cy="272" r="85" fill="#f9d6b6" stroke="none"/>
+    <circle cx="600" cy="262" r="85" fill="#ffffff"/>
+    <path d="M562 245 H638 M562 270 H620" stroke-width="7"/>
+    <rect x="850" y="226" width="170" height="80" fill="#f9d6b6" stroke="none"/>
+    <rect x="840" y="216" width="170" height="80" fill="#ffffff" stroke="none"/>
+    <path d="M840 216 H1010 M840 296 H1010"/>
+    <rect x="862" y="244" width="90" height="22" rx="11" fill="#ffe4cc" stroke="none"/>
+    <path d="M440 120 L478 186 H402 Z" fill="#f97316" stroke="#172033"/>
+    <path d="M440 142 V162" stroke="#ffffff" stroke-width="7"/>
+    <circle cx="440" cy="175" r="4" fill="#ffffff" stroke="none"/>
 
-  <rect width="1200" height="525" fill="url(#thm-bg)"/>
-  <g stroke="#fda4af" stroke-opacity="0.04">
-    <path d="M0 105 H1200 M0 210 H1200 M0 315 H1200 M0 420 H1200"/>
-    <path d="M150 0 V525 M300 0 V525 M450 0 V525 M600 0 V525 M750 0 V525 M900 0 V525 M1050 0 V525"/>
   </g>
-  <rect width="1200" height="525" fill="url(#thm-spot)"/>
-
-  <!-- radar rings behind the tree -->
-  <g transform="translate(660 96)" fill="none" stroke="#fb7185">
-    <circle r="70" stroke-opacity="0.25" stroke-width="1.5"/>
-    <circle r="120" stroke-opacity="0.14" stroke-width="1.4" stroke-dasharray="4 12"/>
-    <circle r="175" stroke-opacity="0.08" stroke-width="1.3"/>
-  </g>
-
-  <!-- attack tree: root goal at top, branches downward -->
-  <!-- calm branches -->
-  <g stroke="#94a3b8" stroke-opacity="0.4" stroke-width="2" fill="none" stroke-linecap="round">
-    <path d="M660 96 C560 150 500 190 468 236 M468 236 C430 290 415 330 408 380 M468 236 C505 295 520 330 528 386 M868 240 C900 300 915 340 922 392"/>
-  </g>
-  <!-- hot attack path: root -> right branch -> blocked at shield -->
-  <g fill="none" stroke-linecap="round">
-    <path d="M660 96 C760 152 830 190 868 240" stroke="#fb7185" stroke-width="4" filter="url(#thm-glow)"/>
-    <path d="M868 240 C830 300 790 340 745 372" stroke="#fb7185" stroke-width="4" stroke-dasharray="10 12" filter="url(#thm-glow)"/>
-  </g>
-
-  <!-- nodes -->
-  <g>
-    <!-- root: attacker goal -->
-    <circle cx="660" cy="96" r="30" fill="#f43f5e" opacity="0.2" filter="url(#thm-glow-soft)"/>
-    <circle cx="660" cy="96" r="19" fill="#fb7185" filter="url(#thm-glow)"/>
-    <path d="M660 88 L667 103 H653 Z" fill="#2a0f33"/>
-
-    <circle cx="468" cy="236" r="13" fill="#fbbf24" filter="url(#thm-glow)"/>
-    <circle cx="468" cy="236" r="4.5" fill="#2a0f33"/>
-    <circle cx="868" cy="240" r="15" fill="#fb7185" filter="url(#thm-glow)"/>
-    <circle cx="868" cy="240" r="5" fill="#2a0f33"/>
-    <circle cx="408" cy="380" r="10" fill="#fbbf24" opacity="0.85"/>
-    <circle cx="528" cy="386" r="10" fill="#fbbf24" opacity="0.85"/>
-    <circle cx="922" cy="392" r="10" fill="#fda4af" opacity="0.85"/>
-  </g>
-
-  <!-- crosshair on the probed branch node -->
-  <g stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
-    <circle cx="868" cy="240" r="28" fill="none"/>
-    <path d="M868 200 V218 M868 262 V280 M828 240 H846 M890 240 H908"/>
-  </g>
-
-  <!-- shield blocking the hot path -->
-  <g transform="translate(700 408)">
-    <path d="M0 -86 L68 -62 V5 Q68 68 0 98 Q-68 68 -68 5 V-62 Z"
-          fill="url(#thm-shield)" stroke="#2dd4bf" stroke-width="3.5" filter="url(#thm-glow)"/>
-    <path d="M0 -74 L56 -54 V4 Q56 58 0 84 Q-56 58 -56 4 V-54 Z"
-          fill="none" stroke="#5eead4" stroke-opacity="0.35" stroke-width="1.5"/>
-    <path d="M-26 0 L-7 22 L34 -26" fill="none" stroke="#5eead4" stroke-width="10"
-          stroke-linecap="round" stroke-linejoin="round" filter="url(#thm-glow)"/>
-  </g>
-  <!-- deflection spark where the path meets the shield -->
-  <g stroke="#fda4af" stroke-width="2.5" stroke-linecap="round" filter="url(#thm-glow)">
-    <path d="M752 350 L766 336 M762 362 L780 356 M742 338 L748 320"/>
-  </g>
-
-  <!-- protected assets behind the shield -->
-  <g transform="translate(285 350)">
-    <circle r="60" fill="#2dd4bf" opacity="0.1" filter="url(#thm-glow-soft)"/>
-    <g fill="none" stroke="#5eead4" stroke-width="3" stroke-linejoin="round" filter="url(#thm-glow)">
-      <ellipse cx="0" cy="-26" rx="42" ry="14"/>
-      <path d="M-42 -26 V26 Q-42 40 0 40 Q42 40 42 26 V-26 M-42 0 Q-42 14 0 14 Q42 14 42 0"/>
-    </g>
-    <path d="M120 -10 H360" stroke="#5eead4" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="4 10" stroke-linecap="round" transform="translate(-60 40)"/>
-  </g>
-
-  <rect width="1200" height="525" fill="url(#thm-vignette)"/>
 </svg>

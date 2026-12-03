@@ -1,80 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="525" viewBox="0 0 1200 525" role="img" aria-label="Linux Security">
   <defs>
-    <linearGradient id="lnx-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a1128"/>
-      <stop offset="0.55" stop-color="#0a2233"/>
-      <stop offset="1" stop-color="#0a3325"/>
-    </linearGradient>
-    <radialGradient id="lnx-spot" cx="0.42" cy="0.4" r="0.75">
-      <stop offset="0" stop-color="#10b981" stop-opacity="0.3"/>
-      <stop offset="1" stop-color="#10b981" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="lnx-term" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0d1b2e"/>
-      <stop offset="1" stop-color="#081120"/>
-    </linearGradient>
-    <filter id="lnx-glow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="6" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="lnx-glow-soft" x="-100%" y="-100%" width="300%" height="300%">
-      <feGaussianBlur stdDeviation="14" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <linearGradient id="lnx-vignette" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0.6" stop-color="#060b18" stop-opacity="0"/>
-      <stop offset="1" stop-color="#060b18" stop-opacity="0.5"/>
-    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#dde3ec" stroke-width="1.5"/>
+    </pattern>
   </defs>
+  <rect width="1200" height="525" fill="#eef1f5"/>
+  <rect width="1200" height="525" fill="url(#grid)"/>
+  <g fill="none" stroke="#172033" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="310" y="120" width="480" height="300" rx="20" fill="#d3dae5" stroke="none"/>
+    <rect x="300" y="110" width="480" height="300" rx="20" fill="#ffffff"/>
+    <path d="M300 165 H780"/>
+    <circle cx="335" cy="138" r="9" fill="#f97316" stroke="none"/>
+    <circle cx="365" cy="138" r="9" fill="#f59e0b" stroke="none"/>
+    <circle cx="395" cy="138" r="9" fill="#12a87d" stroke="none"/>
+    <path d="M335 200 L350 210 L335 220" stroke="#0b7a5b" stroke-width="6"/>
+    <rect x="370" y="201" width="200" height="18" rx="9" fill="#0b7a5b" stroke="none"/>
+    <path d="M335 246 L350 256 L335 266" stroke="#0b7a5b" stroke-width="6"/>
+    <rect x="370" y="247" width="150" height="18" rx="9" fill="#c3ccd9" stroke="none"/>
+    <path d="M335 292 L350 302 L335 312" stroke="#0b7a5b" stroke-width="6"/>
+    <rect x="370" y="293" width="240" height="18" rx="9" fill="#c3ccd9" stroke="none"/>
+    <path d="M335 338 L350 348 L335 358" stroke="#0b7a5b" stroke-width="6"/>
+    <rect x="370" y="339" width="120" height="18" rx="9" fill="#0b7a5b" stroke="none"/>
+    <rect x="505" y="334" width="16" height="28" rx="3" fill="#172033" stroke="none"/>
+    <path d="M860 220 L940 250 V320 C940 370 905 402 860 420 C815 402 780 370 780 320 V250 Z" transform="translate(10 10)" fill="#d3dae5" stroke="none"/>
+    <path d="M860 220 L940 250 V320 C940 370 905 402 860 420 C815 402 780 370 780 320 V250 Z" fill="#0b7a5b"/>
+    <path d="M827 318 L852 343 L897 296" stroke="#ffffff" stroke-width="10"/>
 
-  <rect width="1200" height="525" fill="url(#lnx-bg)"/>
-  <g stroke="#6ee7b7" stroke-opacity="0.045">
-    <path d="M0 105 H1200 M0 210 H1200 M0 315 H1200 M0 420 H1200"/>
-    <path d="M150 0 V525 M300 0 V525 M450 0 V525 M600 0 V525 M750 0 V525 M900 0 V525 M1050 0 V525"/>
   </g>
-  <rect width="1200" height="525" fill="url(#lnx-spot)"/>
-
-  <!-- protection rings around the kernel (right side) -->
-  <g transform="translate(905 250)" fill="none" stroke-linecap="round">
-    <circle r="150" stroke="#34d399" stroke-opacity="0.14" stroke-width="1.5"/>
-    <circle r="110" stroke="#34d399" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 12"/>
-    <circle r="72" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.8"/>
-    <circle r="34" fill="#34d399" fill-opacity="0.15" stroke="#34d399" stroke-opacity="0.7" stroke-width="2" filter="url(#lnx-glow)"/>
-    <circle r="10" fill="#a7f3d0" filter="url(#lnx-glow)"/>
-    <!-- ring satellites -->
-    <circle cx="-110" cy="0" r="6" fill="#facc15" stroke="none" filter="url(#lnx-glow)"/>
-    <circle cx="77.8" cy="-77.8" r="6" fill="#22d3ee" stroke="none" filter="url(#lnx-glow)"/>
-    <circle cx="106" cy="106" r="6" fill="#f472b6" stroke="none" filter="url(#lnx-glow)"/>
-  </g>
-
-  <!-- terminal window -->
-  <g transform="translate(160 108)">
-    <rect x="0" y="0" width="560" height="312" rx="18" fill="url(#lnx-term)"
-          stroke="#34d399" stroke-opacity="0.55" stroke-width="2.5" filter="url(#lnx-glow)"/>
-    <rect x="0" y="0" width="560" height="46" rx="18" fill="#10241f"/>
-    <rect x="0" y="28" width="560" height="18" fill="#10241f"/>
-    <circle cx="30" cy="23" r="7" fill="#f87171"/>
-    <circle cx="54" cy="23" r="7" fill="#facc15"/>
-    <circle cx="78" cy="23" r="7" fill="#34d399"/>
-
-    <!-- prompt lines -->
-    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24">
-      <text x="28" y="92" fill="#34d399" filter="url(#lnx-glow)">$ sudo -l</text>
-      <text x="28" y="134" fill="#9ca3af">uid=1000 gid=1000</text>
-      <text x="28" y="176" fill="#9ca3af">caps: cap_net_bind</text>
-      <text x="28" y="218" fill="#facc15">audit: enabled</text>
-      <text x="28" y="260" fill="#34d399" filter="url(#lnx-glow)">$ chmod 600 key</text>
-    </g>
-    <rect x="248" y="242" width="14" height="26" fill="#a7f3d0" filter="url(#lnx-glow)"/>
-  </g>
-
-  <!-- shield check overlapping the terminal -->
-  <g transform="translate(700 388)">
-    <path d="M0 -74 L58 -53 V4 Q58 58 0 84 Q-58 58 -58 4 V-53 Z"
-          fill="#0a2b1f" stroke="#34d399" stroke-width="3.5" filter="url(#lnx-glow)"/>
-    <path d="M-24 2 L-6 22 L30 -22" fill="none" stroke="#a7f3d0" stroke-width="9"
-          stroke-linecap="round" stroke-linejoin="round" filter="url(#lnx-glow)"/>
-  </g>
-
-  <rect width="1200" height="525" fill="url(#lnx-vignette)"/>
 </svg>
