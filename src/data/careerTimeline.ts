@@ -105,7 +105,7 @@ export const careerTimeline: CareerMilestone[] = [
     story: "I earned this certification while working with Azure at BitTitan, where I helped provision environments and move applications onto managed services.",
     logo: "/images/career/azure.webp",
     credentialUrl: "https://learn.microsoft.com/en-us/users/adithyakalyanarchakamparamkusam-8560/credentials/b41aa726b6c5cf5e?ref=https%3A%2F%2Fwww.linkedin.com%2F",
-    post: { href: "/posts/azure/", title: "My Azure Solutions Architect Expert story (coming soon)" },
+    post: { href: "/posts/azure/", title: "How working in Azure prepared me for the certification" },
   },
   {
     id: "bittitan",
