@@ -1,21 +1,29 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getListedPosts } from "../../lib/posts";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("posts");
+  const [posts, listedPosts] = await Promise.all([getCollection("posts"), getListedPosts()]);
+  const listedTags = new Set(listedPosts.flatMap((post) => post.data.tags));
 
   return posts.map((post) => ({
     params: { slug: post.slug },
-    props: { post },
+    props: { post, listedTags },
   }));
 }
 
-const { post } = Astro.props;
+const { post, listedTags } = Astro.props;
 const { Content, headings } = await render(post);
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+const tagLinks = post.data.tags.flatMap((tag) => {
+  if (tag === "career-journey") {
+    return [{ label: "Career timeline", href: `${base}about/#career-heading` }];
+  }
+  return listedTags.has(tag) ? [{ label: tag, href: `${base}tags/${tag}/` }] : [];
+});
 const postUrl = new URL(
   `${base}posts/${post.slug}/`,
   Astro.site ?? "https://adi-param.github.io"
@@ -139,15 +147,15 @@ const shareLinks = [
       </p>
       <h1>{post.data.title}</h1>
       <p>{post.data.description}</p>
-      <ul class="post-tags" aria-label="Tags">
-        {
-          post.data.tags.map((tag) => (
+      {tagLinks.length > 0 && (
+        <ul class="post-tags" aria-label="Browse related topics">
+          {tagLinks.map(({ label, href }) => (
             <li>
-              <a href={`${base}tags/${tag}/`}>{tag}</a>
+              <a href={href}>{label}</a>
             </li>
-          ))
-        }
-      </ul>
+          ))}
+        </ul>
+      )}
     </header>
 
     {post.data.image && (
