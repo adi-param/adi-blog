@@ -64,7 +64,7 @@ export const careerTimeline: CareerMilestone[] = [
     story: "I’d worked with Kubernetes in production. The CKA was a chance to build a more systematic understanding of cluster administration.",
     logo: "/images/career/cka.webp",
     credentialUrl: "https://www.credly.com/badges/f4d0366f-4a8b-4d4d-8a8f-149794d5859a/linked_in_profile",
-    post: { href: "/posts/cka/", title: "My Kubernetes administrator certification story (coming soon)" },
+    post: { href: "/posts/cka/", title: "How I prepared for the hands-on Kubernetes administrator exam" },
   },
   {
     id: "minden",
