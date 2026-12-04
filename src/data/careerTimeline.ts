@@ -53,7 +53,7 @@ export const careerTimeline: CareerMilestone[] = [
     story: "I followed the CKA with a closer look at securing the clusters I already knew how to run.",
     logo: "/images/career/cks.webp",
     credentialUrl: "https://www.credly.com/badges/89c0d459-f443-474b-8e81-cf6f07378595/linked_in_profile",
-    post: { href: "/posts/cks/", title: "My Kubernetes security certification story (coming soon)" },
+    post: { href: "/posts/cks/", title: "How I passed the CKS on my third attempt" },
   },
   {
     id: "cka",
