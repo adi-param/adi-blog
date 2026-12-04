@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 // Post folders (categories) that are linked from elsewhere on the site, such as
 // the About page career timeline, but kept out of the posts index, tag pages
 // and RSS feed. Their own /posts/<slug>/ pages still build.
-const UNLISTED_CATEGORIES = new Set(["career-journey"]);
+const UNLISTED_CATEGORIES = new Set(["career-journey", "about"]);
 
 // Posts that appear in listings, newest first.
 export async function getListedPosts() {
