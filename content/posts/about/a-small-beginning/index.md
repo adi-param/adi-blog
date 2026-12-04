@@ -2,6 +2,8 @@
 title: "A Small Beginning — The Launch of My Personal Website"
 description: "Why I started this website and what I hope to learn, create and share through it."
 date: 2026-08-01
+image: /images/career/covers/website-launch.png
+imageAlt: "Browser screenshot of adiparamkusam.com"
 tags: []
 ---
 
@@ -27,4 +29,4 @@ If something I document here helps even one person understand a concept better, 
 
 Every meaningful journey starts somewhere. This website is mine.
 
-[Back to About](/about/)
+[Back to my career timeline](/about/#career-website-launch)

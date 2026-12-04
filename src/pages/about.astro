@@ -35,10 +35,6 @@ import { careerTimeline } from "../data/careerTimeline";
         posts are hands-on guides. Others are about the parts of my career I still
         think about, including the mistakes I learned the most from.
       </p>
-      <p>
-        <a href="/posts/a-small-beginning/">A Small Beginning — The Launch of My Personal Website</a>
-        <span> · <time datetime="2026-08">August 2026</time></span>
-      </p>
     </div>
 
     <aside class="about-card" aria-label="Profile links">
@@ -65,7 +61,7 @@ import { careerTimeline } from "../data/careerTimeline";
   <section class="career-timeline" aria-labelledby="career-heading">
     <h2 id="career-heading">My career journey</h2>
     <ol class="milestones" role="list">
-      {careerTimeline.map(({ id, date, label, kind, title, story, logo, credentialUrl, post }) => (
+      {careerTimeline.map(({ id, date, label, kind, title, story, logo, thumbnail, credentialUrl, post }) => (
         <li class:list={["milestone", kind.toLowerCase()]}>
           <div class="milestone-date">
             <span class="milestone-marker" aria-hidden="true"></span>
@@ -73,7 +69,7 @@ import { careerTimeline } from "../data/careerTimeline";
           </div>
           <article id={`career-${id}`} class="milestone-card">
             <header class="milestone-header">
-              <img class="brand" src={logo} alt="" width="168" height="80" loading="lazy" decoding="async" />
+              {thumbnail ? <img class="milestone-thumbnail" src={thumbnail} alt="Screenshot of the personal website" width="1200" height="630" loading="lazy" decoding="async" /> : logo && <img class="brand" src={logo} alt="" width="168" height="80" loading="lazy" decoding="async" />}
               <div class="milestone-heading">
                 <span class="kind">{kind === "Event" ? "Community event" : kind === "Role" ? "Job role" : kind}</span>
                 <h3>{title}</h3>
@@ -114,6 +110,11 @@ import { careerTimeline } from "../data/careerTimeline";
 .milestone.role { --marker-color: light-dark(#1858a5, #8fc7ff); }
 .milestone.certification { --marker-color: light-dark(#087052, #5ee0b8); }
 .milestone.event { --marker-color: light-dark(#6741a5, #c5afff); }
+.milestone.project { --marker-color: light-dark(#a65312, #ffb86b); }
+.milestone.reflection { --marker-color: light-dark(#486076, #a5c7e4); }
+.milestone.project .milestone-marker { border-radius: 50%; }
+.milestone.reflection .milestone-marker { border-radius: 50%; background: var(--paper); }
+.milestone-thumbnail { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border: 1px solid var(--border); border-radius: .65rem; }
 
 .milestone-date {
   grid-area: 1 / 2;

@@ -37,6 +37,28 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Capture the actual built homepage, not an AI mockup. The image is
+      # produced after Astro builds and included in the deployed Pages artifact.
+      - name: Capture website launch thumbnail
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist > /tmp/adi-thumbnail-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          mkdir -p dist/images/career/covers
+          chrome="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          "$chrome" --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars \
+            --window-size=1200,630 --force-device-scale-factor=1 --virtual-time-budget=4000 \
+            --user-data-dir="$(mktemp -d)" \
+            --screenshot="$PWD/dist/images/career/covers/website-launch.png" \
+            http://127.0.0.1:4173/
+          test -s dist/images/career/covers/website-launch.png
+
       # Stamp the built site (not git) with what produced it, so the live build
       # is identifiable: curl https://adiparamkusam.com/build-info.json
       - name: Write build info

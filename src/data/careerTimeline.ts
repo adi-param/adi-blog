@@ -2,10 +2,11 @@ type CareerMilestone = {
   id: string;
   date?: string;
   label: string;
-  kind: "Role" | "Certification" | "Event";
+  kind: "Role" | "Certification" | "Event" | "Project" | "Reflection";
   title: string;
   story: string;
-  logo: string;
+  logo?: string;
+  thumbnail?: string;
   credentialUrl?: string;
   post?: { href: string; title: string };
 };
@@ -21,6 +22,16 @@ export const careerTimeline: CareerMilestone[] = [
     story: "Singapore’s annual cybersecurity event.",
     logo: "/images/career/sicw.webp",
     post: { href: "/posts/sicw/", title: "What it felt like to attend my first cybersecurity conference" },
+  },
+  {
+    id: "website-launch",
+    date: "2026-08",
+    label: "Aug 2026",
+    kind: "Project",
+    title: "Launching my personal website",
+    story: "I brought my notes, practical experience and learning together on my own domain, creating a public space to learn, create and share.",
+    thumbnail: "/images/career/covers/website-launch.png",
+    post: { href: "/posts/a-small-beginning/", title: "A Small Beginning — The Launch of My Personal Website" },
   },
   {
     id: "cissp",
