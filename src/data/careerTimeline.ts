@@ -31,7 +31,7 @@ export const careerTimeline: CareerMilestone[] = [
     title: "Singapore International Cyber Week (SICW)",
     story: "Singapore’s annual cybersecurity event.",
     logo: "/images/career/sicw.webp",
-    post: { href: "/posts/sicw/", title: "My Singapore International Cyber Week notes (coming soon)" },
+    post: { href: "/posts/sicw/", title: "What it felt like to attend my first cybersecurity conference" },
   },
   {
     id: "cissp",
