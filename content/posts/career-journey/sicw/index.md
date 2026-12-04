@@ -31,4 +31,4 @@ I don’t know when that first opportunity will come. I want to start looking fo
 
 [Official SICW 2026 programme](https://www.sicw.gov.sg/agenda/calendar/)
 
-[Back to my career timeline](/#career-sicw)
+[Back to my career timeline](/about/#career-sicw)

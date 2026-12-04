@@ -47,4 +47,4 @@ Around that time, I started reading through the MITRE ATT&CK matrix. Terms like 
 
 At BitTitan, I’d built the confidence to take on a production system I didn’t understand yet. At Contour, I used that confidence to take on security work I hadn’t done before. It started with a practical question about what to do with scanner findings. By the time I was working on Kubernetes monitoring and Sentinel, I knew I wanted to learn more about security beyond the deployment pipeline.
 
-[Back to my career timeline](/#career-contour)
+[Back to my career timeline](/about/#career-contour)

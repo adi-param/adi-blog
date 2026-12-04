@@ -46,4 +46,4 @@ There was still plenty of day-to-day work, from managing the Elastic Stack to jo
 
 [Read about my time as a DevOps Engineer II at BitTitan](/posts/bittitan/)
 
-[Back to my career timeline](/#career-bittitan-senior)
+[Back to my career timeline](/about/#career-bittitan-senior)

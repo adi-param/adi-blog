@@ -46,4 +46,4 @@ What changed most was how I felt when I sat down in front of a system I didn’t
 
 I later moved into a [Senior DevOps Engineer role](/posts/bittitan-senior/).
 
-[Back to my career timeline](/#career-bittitan)
+[Back to my career timeline](/about/#career-bittitan)

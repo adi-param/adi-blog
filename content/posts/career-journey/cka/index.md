@@ -35,4 +35,4 @@ The part I could happily have skipped was editing YAML in Vim. Getting the inden
 
 I passed, and I was proud of it. Contour had given me experience running workloads on AKS. Preparing for the CKA helped me understand more of the cluster those workloads depended on, including the control plane I rarely had to think about at work. And when I sat down for the exam, I could work through the problems myself and see the results in the terminal. That was the confidence I’d wanted from the certification.
 
-[Back to my career timeline](/#career-cka)
+[Back to my career timeline](/about/#career-cka)

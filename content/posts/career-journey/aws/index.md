@@ -41,4 +41,4 @@ I still couldn’t tell you whether the credential made a difference to my profi
 
 A fifth of my monthly salary was a lot of money to spend on an exam. Eight years later, I’d still say it was worth it. I remember that I passed. I remember much more clearly what happened when I opened all those ports, and why I’d handle the same problem differently today.
 
-[Back to my career timeline](/#career-aws)
+[Back to my career timeline](/about/#career-aws)

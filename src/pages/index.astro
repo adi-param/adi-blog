@@ -1,5 +1,220 @@
 ---
-import About from "./about.astro";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import profile from "../assets/profile.jpg";
+
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const about = `${base}about/`;
+const picks = [
+  {
+    kind: "Security strategy",
+    title: "Raise the Floor Before You Raise the Ceiling",
+    description: "How I think about where the next month of security work will do the most good.",
+    href: `${base}posts/raise-the-floor-before-the-ceiling/`,
+    image: `${base}media/posts/governance/raise-the-floor-before-the-ceiling/assets/raise-the-floor-before-the-ceiling-hero.png`,
+  },
+  {
+    kind: "Hands-on guide",
+    title: "Kubernetes Network Policies",
+    description: "A lab that shows how to check whether your cluster actually enforces its traffic rules.",
+    href: `${base}guides/kubernetes-security/network-security/network-policies/`,
+    image: `${base}guides/kubernetes-security.svg`,
+  },
+  {
+    kind: "Personal story",
+    title: "I failed the Kubernetes Security Specialist exam twice",
+    description: "What went wrong on my first two attempts and what I changed before the third.",
+    href: `${base}posts/cks/`,
+    image: `${base}images/career/covers/cks.webp`,
+  },
+];
 ---
 
-<About />
+<BaseLayout
+  title="Adi · Cybersecurity & DevOps"
+  description="Adi Paramkusam writes about practical cybersecurity, DevOps, and the trade-offs behind running production systems."
+>
+  <section class="home-intro" aria-labelledby="home-title">
+    <div>
+      <h1 id="home-title">Cybersecurity for systems that have to ship</h1>
+      <p>
+        I’m Adi, a DevSecOps engineer in Singapore. I write about the trade-offs
+        behind securing and running production systems, and what I learn along the way.
+      </p>
+    </div>
+    <Image
+      src={profile}
+      alt="Adi Paramkusam"
+      widths={[144, 288, 432]}
+      sizes="(max-width: 600px) 88px, 144px"
+      class="home-portrait"
+    />
+  </section>
+
+  <section class="home-reading" aria-labelledby="home-reading-title">
+    <h2 id="home-reading-title">Start here</h2>
+    <ul>
+      {picks.map((pick) => (
+        <li>
+          <a class="home-pick" href={pick.href}>
+            <img src={pick.image} alt="" width="1200" height="630" loading="lazy" />
+            <div class="home-pick-copy">
+              <p class="home-pick-kind">{pick.kind}</p>
+              <h3>{pick.title}</h3>
+              <p>{pick.description}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <script is:inline define:vars={{ about }}>
+    // The old homepage hosted the career timeline. Keep saved milestone links working.
+    const followCareerLink = () => {
+      if (window.location.hash.startsWith("#career-")) {
+        window.location.replace(about + window.location.hash);
+      }
+    };
+
+    followCareerLink();
+    window.addEventListener("hashchange", followCareerLink);
+  </script>
+</BaseLayout>
+
+<style>
+  .home-intro,
+  .home-reading {
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+
+  .home-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(24px, 7vw, 100px);
+    padding: clamp(36px, 6vw, 88px) 0 clamp(32px, 5vw, 64px);
+  }
+
+  .home-intro h1 {
+    max-width: 18ch;
+    margin: 0;
+    font-size: clamp(2.25rem, 5.5vw, 4.45rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .home-intro p {
+    max-width: 55ch;
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+  }
+
+  .home-portrait {
+    width: 144px;
+    height: 160px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+
+  .home-reading {
+    padding: 22px 0 56px;
+    border-top: 1px solid var(--border);
+  }
+
+  .home-reading h2 {
+    margin: 0 0 16px;
+    font-size: 1.35rem;
+  }
+
+  .home-reading ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-pick {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .home-pick:hover,
+  .home-pick:focus-visible {
+    border-color: var(--link);
+  }
+
+  .home-pick:hover h3,
+  .home-pick:focus-visible h3 {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .home-pick img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.2;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .home-pick-copy {
+    padding: 18px;
+  }
+
+  .home-pick-copy p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .home-pick-copy .home-pick-kind {
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .home-pick h3 {
+    margin: 5px 0 8px;
+    font-size: 1.16rem;
+    line-height: 1.25;
+  }
+
+  @media (max-width: 760px) {
+    .home-reading ul {
+      grid-template-columns: 1fr;
+    }
+
+    .home-pick img {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .home-intro {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .home-portrait {
+      grid-row: 1;
+      width: 88px;
+      height: 88px;
+    }
+  }
+</style>

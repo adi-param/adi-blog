@@ -77,4 +77,4 @@ These days, I work across software delivery, infrastructure, and security. I sti
 
 I learned to care about those questions at Accenture, when I was the person looking at the error and twenty people were waiting.
 
-[Back to my career timeline](/#career-accenture)
+[Back to my career timeline](/about/#career-accenture)

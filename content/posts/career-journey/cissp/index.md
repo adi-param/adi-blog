@@ -61,4 +61,4 @@ It was one of the happiest moments of my life up to that point. I know how big t
 
 I spent a lot of quality time with my wife and toddler after the exam. Looking back, I’m glad I used that week to study, and I’m glad I got that time with them afterwards. I still think fondly about those mornings too. Passing was the moment I’d been working toward, and the hours I spent learning cryptography and network security at four in the morning were some of my favourite hours of the whole experience.
 
-[Back to my career timeline](/#career-cissp)
+[Back to my career timeline](/about/#career-cissp)

@@ -39,4 +39,4 @@ That sounds straightforward now. After my first attempt, I was so eager to get b
 
 I was proud of that result. The CKA had given me confidence in my Kubernetes skills, and the CKS taught me to give a new challenge the time it needs, even when it looks familiar. It was also my first certification devoted entirely to security. I’m glad I took it seriously enough to come back a third time.
 
-[Back to my career timeline](/#career-cks)
+[Back to my career timeline](/about/#career-cks)

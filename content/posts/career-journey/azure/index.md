@@ -29,4 +29,4 @@ I’d been working in Azure every day, so I hadn’t really stopped to think abo
 
 I’m glad I stuck with that first AWS certification when everything felt difficult. I remember the engineer who was still figuring out how the cloud worked and was relieved just to pass. A couple of years later, I could sit down for the Azure exam and answer from experience. Seeing how far I’d come was the part I enjoyed most.
 
-[Back to my career timeline](/#career-azure)
+[Back to my career timeline](/about/#career-azure)

@@ -51,4 +51,4 @@ I joined Happiest Minds knowing how to build and deploy software in the environm
 
 When I think back to that job, I still picture the paper checklist. I wouldn’t tell that version of myself to stop being nervous. I’d tell him that writing down what he was about to do, checking each step, and keeping track of what happened were good instincts. He’d use them on much bigger deployments later.
 
-[Back to my career timeline](/#career-happiest-minds)
+[Back to my career timeline](/about/#career-happiest-minds)

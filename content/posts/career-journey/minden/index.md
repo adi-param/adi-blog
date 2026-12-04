@@ -21,4 +21,4 @@ I led work to bring logs, alerts, and response playbooks together in a Security 
 
 I had the opportunity to mentor an intern who contributed to our DevSecOps workflows. Some of the tools and processes she helped build continued to benefit the team after her internship.
 
-[Back to my career timeline](/#career-minden)
+[Back to my career timeline](/about/#career-minden)
