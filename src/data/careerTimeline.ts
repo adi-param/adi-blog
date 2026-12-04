@@ -13,17 +13,6 @@ type CareerMilestone = {
 // Keep dated milestones newest first. Add a post link when the article is published.
 export const careerTimeline: CareerMilestone[] = [
   {
-    id: "iso-27001-lead-auditor",
-    date: "2026-11-29",
-    label: "29 Nov 2026",
-    kind: "Certification",
-    title: "ISO 27001 Lead Auditor (I27001LA)",
-    story: "Earned the ISO 27001 Lead Auditor credential from CertiProf.",
-    logo: "/images/career/certiprof.webp",
-    credentialUrl: "https://my.certiprof.com/certification/eyJpIjoiMTEzODc4MTI5IiwibiI6IkFkaXRoeWEgS2FseWFuIEFyY2hha2FtIFBhcmFta3VzYW0ifQ.yKaMiKG4oeRbTGGBXCvwp1",
-    post: { href: "/posts/iso-27001-lead-auditor/", title: "My ISO 27001 Lead Auditor story (coming soon)" },
-  },
-  {
     id: "sicw",
     date: "2026-10-13",
     label: "13–15 Oct 2026",
