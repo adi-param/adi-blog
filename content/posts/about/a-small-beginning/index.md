@@ -1,7 +1,7 @@
 ---
 title: "A Small Beginning — The Launch of My Personal Website"
 description: "Why I started this website and what I hope to learn, create and share through it."
-date: 2026-11-28
+date: 2026-08-01
 tags: []
 ---
 
