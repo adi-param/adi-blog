@@ -21,7 +21,7 @@ export const careerTimeline: CareerMilestone[] = [
     story: "Earned the ISO 27001 Lead Auditor credential from CertiProf.",
     logo: "/images/career/certiprof.webp",
     credentialUrl: "https://my.certiprof.com/certification/eyJpIjoiMTEzODc4MTI5IiwibiI6IkFkaXRoeWEgS2FseWFuIEFyY2hha2FtIFBhcmFta3VzYW0ifQ.yKaMiKG4oeRbTGGBXCvwp1",
-    post: { href: "/posts/iso-27001-lead-auditor/", title: "View certification post" },
+    post: { href: "/posts/iso-27001-lead-auditor/", title: "My ISO 27001 Lead Auditor story (coming soon)" },
   },
   {
     id: "sicw",
@@ -31,7 +31,7 @@ export const careerTimeline: CareerMilestone[] = [
     title: "Singapore International Cyber Week (SICW)",
     story: "Singapore’s annual cybersecurity event.",
     logo: "/images/career/sicw.webp",
-    post: { href: "/posts/sicw/", title: "View event post" },
+    post: { href: "/posts/sicw/", title: "My Singapore International Cyber Week notes (coming soon)" },
   },
   {
     id: "cissp",
@@ -42,7 +42,7 @@ export const careerTimeline: CareerMilestone[] = [
     story: "After years in DevOps, studying for the CISSP gave me a chance to look at incident response and security audits through the lens of business risk.",
     logo: "/images/career/cissp.webp",
     credentialUrl: "https://www.credly.com/badges/476c571e-f011-4772-9669-ad78be597aff/public_url",
-    post: { href: "/posts/cissp/", title: "View certification post" },
+    post: { href: "/posts/cissp/", title: "How I earned the CISSP" },
   },
   {
     id: "cks",
@@ -53,7 +53,7 @@ export const careerTimeline: CareerMilestone[] = [
     story: "I followed the CKA with a closer look at securing the clusters I already knew how to run.",
     logo: "/images/career/cks.webp",
     credentialUrl: "https://www.credly.com/badges/89c0d459-f443-474b-8e81-cf6f07378595/linked_in_profile",
-    post: { href: "/posts/cks/", title: "View certification post" },
+    post: { href: "/posts/cks/", title: "My Kubernetes security certification story (coming soon)" },
   },
   {
     id: "cka",
@@ -64,7 +64,7 @@ export const careerTimeline: CareerMilestone[] = [
     story: "I’d worked with Kubernetes in production. The CKA was a chance to build a more systematic understanding of cluster administration.",
     logo: "/images/career/cka.webp",
     credentialUrl: "https://www.credly.com/badges/f4d0366f-4a8b-4d4d-8a8f-149794d5859a/linked_in_profile",
-    post: { href: "/posts/cka/", title: "View certification post" },
+    post: { href: "/posts/cka/", title: "My Kubernetes administrator certification story (coming soon)" },
   },
   {
     id: "minden",
@@ -74,7 +74,7 @@ export const careerTimeline: CareerMilestone[] = [
     title: "Senior DevSecOps Engineer at minden.ai",
     story: "My work spans cloud infrastructure, software delivery, and security operations.",
     logo: "/images/career/minden.webp",
-    post: { href: "/posts/minden/", title: "Read about this role" },
+    post: { href: "/posts/minden/", title: "How I brought security into software delivery at minden.ai" },
   },
   {
     id: "contour",
@@ -84,7 +84,7 @@ export const careerTimeline: CareerMilestone[] = [
     title: "Senior DevOps Engineer at Contour",
     story: "I worked on cloud infrastructure, production monitoring, and infrastructure as code.",
     logo: "/images/career/contour.webp",
-    post: { href: "/posts/contour/", title: "Read about this role" },
+    post: { href: "/posts/contour/", title: "How I got into DevSecOps at my first startup" },
   },
   {
     id: "bittitan-senior",
@@ -94,7 +94,7 @@ export const careerTimeline: CareerMilestone[] = [
     title: "Senior DevOps Engineer at BitTitan",
     story: "I moved into a senior role after more than two years as a DevOps Engineer II, continuing my work on release reliability and production operations.",
     logo: "/images/career/bittitan.webp",
-    post: { href: "/posts/bittitan-senior/", title: "Read about this role" },
+    post: { href: "/posts/bittitan-senior/", title: "How we brought MigrationWiz to a government cloud" },
   },
   {
     id: "azure",
@@ -105,7 +105,7 @@ export const careerTimeline: CareerMilestone[] = [
     story: "I earned this certification while working with Azure at BitTitan, where I helped provision environments and move applications onto managed services.",
     logo: "/images/career/azure.webp",
     credentialUrl: "https://learn.microsoft.com/en-us/users/adithyakalyanarchakamparamkusam-8560/credentials/b41aa726b6c5cf5e?ref=https%3A%2F%2Fwww.linkedin.com%2F",
-    post: { href: "/posts/azure/", title: "View certification post" },
+    post: { href: "/posts/azure/", title: "My Azure Solutions Architect Expert story (coming soon)" },
   },
   {
     id: "bittitan",
@@ -115,7 +115,7 @@ export const careerTimeline: CareerMilestone[] = [
     title: "DevOps Engineer II at BitTitan",
     story: "I joined BitTitan in Singapore and worked on cloud infrastructure, deployments, and production reliability.",
     logo: "/images/career/bittitan.webp",
-    post: { href: "/posts/bittitan/", title: "Read about this role" },
+    post: { href: "/posts/bittitan/", title: "What my first job abroad taught me about running production" },
   },
   {
     id: "aws",
@@ -125,7 +125,7 @@ export const careerTimeline: CareerMilestone[] = [
     title: "AWS Certified Developer – Associate",
     story: "I earned my first AWS certification while using AWS for cloud operations and software delivery at Happiest Minds.",
     logo: "/images/career/aws.webp",
-    post: { href: "/posts/aws/", title: "View certification post" },
+    post: { href: "/posts/aws/", title: "Was my first AWS certification worth a fifth of my salary?" },
   },
   {
     id: "happiest-minds",
@@ -135,7 +135,7 @@ export const careerTimeline: CareerMilestone[] = [
     title: "Senior Software Engineer, DevOps at Happiest Minds",
     story: "I built delivery pipelines and worked on cloud operations and monitoring.",
     logo: "/images/career/happiest-minds.webp",
-    post: { href: "/posts/happiest-minds/", title: "Read about this role" },
+    post: { href: "/posts/happiest-minds/", title: "What my first production deployment felt like" },
   },
   {
     id: "accenture",
@@ -145,6 +145,6 @@ export const careerTimeline: CareerMilestone[] = [
     title: "Software Engineer, DevOps at Accenture",
     story: "I started my DevOps career in Hyderabad, working on build and deployment automation.",
     logo: "/images/career/accenture.svg",
-    post: { href: "/posts/accenture/", title: "Read about this role" },
+    post: { href: "/posts/accenture/", title: "What I learned in my first four years at Accenture" },
   },
 ];
